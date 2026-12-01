@@ -1,0 +1,83 @@
+{
+  "authors": [
+    {
+      "name": "Touma丶Kazusa丶",
+      "bilibili": "https://space.bilibili.com/164905678/"
+    }
+  ],
+  "mods": [
+    {
+      "slug": "expansion-1",
+      "author": "Touma丶Kazusa丶",
+      "title": "万缕千丝扩展包第一弹",
+      "category": "职业扩展",
+      "description": "新增 26 个职业、12 个神将和 199 个模型。职业扩展框架与部分职业技能设计由 Ronnoc 提供。",
+      "cover": "first.webp",
+      "video": "https://www.bilibili.com/video/BV1pB15zkExz/",
+      "video_label": "B 站演示与安装",
+      "highlights": [
+        "199 个模型",
+        "26 个职业",
+        "12 个神将"
+      ],
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-01",
+          "notes": "站内首发。收录 199 个模型、26 个职业和 12 个神将。具体安装步骤见 B 站演示。",
+          "download": "https://pan.quark.cn/s/523642987ece?pwd=8Q82"
+        }
+      ]
+    },
+    {
+      "slug": "three-houses",
+      "author": "Touma丶Kazusa丶",
+      "title": "万缕千丝扩展包第二弹",
+      "subtitle": "风花雪月篇",
+      "category": "角色扩展",
+      "description": "26 名角色以高清重置模型登场。每名角色新增 10 组表情动画和 64 句日语配音。本篇另含 11 件遗产武器及对应战技。",
+      "cover": "second.webp",
+      "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
+      "video_label": "B 站演示与安装",
+      "highlights": [
+        "26 名高清角色",
+        "260 组表情动画",
+        "1,664 句日语配音",
+        "11 件遗产武器"
+      ],
+      "guide": "把角色包解压至游戏目录的 mods，确认已安装匹配的 FEFW_RuntimePatcher。首次安装本包的代码补丁时，在启动器中运行 Set up，完成后点 Play。进入第 1 部后，可在转职商人旁下楼左转的空地招募角色。",
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-01",
+          "notes": "站内首发。收录 26 名高清重置角色、260 组表情动画、1,664 句日语配音、11 件遗产武器及对应战技。",
+          "download": "https://pan.quark.cn/s/87b09c7e7271?pwd=hht6"
+        }
+      ]
+    },
+    {
+      "slug": "test-arena",
+      "author": "Touma丶Kazusa丶",
+      "title": "角色测试场",
+      "category": "开发者工具",
+      "description": "创建职业、角色、武器或动作后，可在独立测试场快速验证成果。适合模组开发者，普通玩家可以跳过。",
+      "cover": "arena.webp",
+      "video": "https://www.bilibili.com/video/BV1JL1azHEqe/?t=135",
+      "video_label": "B 站测试场演示",
+      "highlights": [
+        "预览角色与职业",
+        "测试武器与战技",
+        "点播战斗动作"
+      ],
+      "guide": "按分享包内说明安装。进游戏后，在标题菜单选择「角色测试场」。在弹出的面板选择角色、职业、武器、动作或战技，应用配置后即可观察角色或测试攻击。",
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-01",
+          "notes": "站内首发。通过独立测试地图和选择面板快速验证角色、职业、武器、动作和战技。",
+          "download": "https://pan.quark.cn/s/88ca7435f298?pwd=DpvU"
+        }
+      ]
+    }
+  ]
+}

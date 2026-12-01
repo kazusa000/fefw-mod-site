@@ -1,0 +1,207 @@
+import argparse
+from datetime import date
+from html import escape
+import json
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import parse_qs, urlsplit
+
+
+ROOT = Path(__file__).resolve().parent
+SITE_NAME = "万缕千丝 · 模组发布站"
+VERSION = re.compile(r"v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})")
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def version_parts(version):
+    match = VERSION.fullmatch(version)
+    if not match:
+        raise ValueError("请输入 v1.0.1 格式的版本号。")
+    return tuple(map(int, match.groups()))
+
+
+def validate_download(link):
+    parts = urlsplit(link)
+    if (parts.scheme != "https" or parts.netloc != "pan.quark.cn"
+            or not re.fullmatch(r"/s/[A-Za-z0-9]+/?", parts.path)
+            or any(ord(char) < 33 for char in link)):
+        raise ValueError("请输入完整的夸克分享链接，例如 https://pan.quark.cn/s/… 。")
+    return link
+
+
+def mod_title(mod):
+    return f'{mod["title"]} · {mod["subtitle"]}' if mod.get("subtitle") else mod["title"]
+
+
+def document(title, main, description="", root="./"):
+    full_title = SITE_NAME if not title else f"{title} | {SITE_NAME}"
+    header = f"""
+<a class="skip" href="#content">跳到正文</a>
+<header class="site-header"><div class="wrap nav-bar">
+  <a class="brand" href="{root}"><span aria-hidden="true" class="brand-icon">万</span><span>万缕千丝</span><span class="brand-caption">模组发布站</span></a>
+  <nav aria-label="主要导航"><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
+</div></header>
+"""
+    footer = '<footer class="site-footer"><div class="wrap">万缕千丝 PC 转译版 · 同人 Mod</div></footer>'
+    return f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
+  <meta name="theme-color" content="#132227">
+  <title>{escape(full_title)}</title>
+  <link rel="stylesheet" href="{root}assets/site.css?v=1">
+</head>
+<body>{header}{main}{footer}</body>
+</html>"""
+
+
+def card(mod):
+    recent = mod["releases"][0]
+    return f"""
+<a class="card card--{escape(mod['slug'])}" href="./mods/{escape(mod['slug'])}/">
+  <img src="./assets/{escape(mod['cover'])}" alt="" loading="lazy">
+  <div class="card-info">
+    <div class="card-meta"><span>{escape(mod["category"])}</span><span class="version-tag">{escape(recent["version"])}</span></div>
+    <h4>{escape(mod_title(mod))}</h4>
+    <p>{escape(" · ".join(mod["highlights"]))}</p>
+    <span class="card-action">查看与下载</span>
+  </div>
+</a>"""
+
+
+def homepage(catalog):
+    authors = []
+    for author in catalog["authors"]:
+        name = escape(author["name"])
+        url = escape(author["bilibili"])
+        cards = "".join(card(mod) for mod in catalog["mods"] if mod["author"] == author["name"])
+        authors.append(f"""
+<section>
+  <div class="author-row"><h3>{name}</h3><a href="{url}" rel="noopener noreferrer">B 站主页</a></div>
+  <div class="cards">{cards}</div>
+</section>""")
+    return document("", f"""
+<main id="content">
+  <section class="masthead">
+    <div class="wrap">
+      <div class="masthead-copy">
+        <p class="eyebrow">PC 转译版</p>
+        <h1>万缕千丝<span>模组发布站</span></h1>
+        <p>职业扩展、风花雪月角色与开发者测试工具。</p>
+        <a class="button light" href="#mods">浏览 Mod</a>
+      </div>
+      <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
+    </div>
+  </section>
+  <section id="mods" class="wrap mod-index">
+    <h2>全部 Mod</h2>
+    <div id="authors">{"".join(authors)}</div>
+  </section>
+</main>""")
+
+
+def detail_page(mod, author):
+    root = "../../"
+    latest = mod["releases"][0]
+    label = mod_title(mod)
+    version = escape(latest["version"])
+    extract_code = parse_qs(urlsplit(latest["download"]).query).get("pwd", [""])[0]
+    code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
+    subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
+    guide = f'<section class="prose"><h2>安装与使用</h2><p>{escape(mod["guide"])}</p></section>' if mod.get("guide") else ""
+    facts = "".join(f"<li>{escape(fact)}</li>" for fact in mod["highlights"])
+    releases = []
+    for release in mod["releases"]:
+        published = escape(release["date"])
+        releases.append(f"""
+<article class="release">
+  <h3>{escape(release["version"])} <time datetime="{published}">{published}</time></h3>
+  <p>{escape(release["notes"])}</p>
+  <a class="text-link" href="{escape(release["download"])}" rel="noopener noreferrer">下载此版本</a>
+</article>""")
+    return document(label, f"""
+<main id="content" class="wrap detail detail--{escape(mod['slug'])}">
+  <nav class="breadcrumbs" aria-label="当前位置"><a href="{root}#mods">全部 Mod</a><span aria-hidden="true">/</span>{escape(label)}</nav>
+  <div class="detail-grid">
+    <header class="detail-copy">
+      <p class="eyebrow">{escape(mod["category"])}</p>
+      <h1>{escape(mod["title"])}{subtitle}</h1>
+      <p class="summary">{escape(mod["description"])}</p>
+      <figure><img src="{root}assets/{escape(mod["cover"])}" alt="{escape(label)}展示图"></figure>
+    </header>
+    <aside class="download-box" aria-labelledby="download-title">
+      <h2 id="download-title">下载 Mod</h2>
+      <p>当前版本 <strong class="version-tag">{version}</strong></p>
+      <a class="button primary" href="{escape(latest["download"])}" rel="noopener noreferrer">夸克网盘下载</a>
+      {code}
+      <a class="button outline" href="{escape(mod["video"])}" rel="noopener noreferrer">{escape(mod["video_label"])}</a>
+      <p class="author-name">作者 <a class="text-link" href="{escape(author["bilibili"])}">{escape(author["name"])}</a></p>
+    </aside>
+    <div class="detail-body">
+      <ul class="facts">{facts}</ul>
+      {guide}
+      <section class="prose"><h2>版本记录</h2>{"".join(releases)}</section>
+    </div>
+  </div>
+</main>""", mod["description"], root=root)
+
+
+def load_catalog(path):
+    catalog = json.loads(path.read_text(encoding="utf-8"))
+    authors = {author["name"]: author for author in catalog["authors"]}
+    if len(authors) != len(catalog["authors"]):
+        raise ValueError("作者名称必须唯一。")
+    seen_slugs = set()
+    for mod in catalog["mods"]:
+        slug = mod["slug"]
+        if not SLUG.fullmatch(slug) or slug in seen_slugs:
+            raise ValueError(f"Mod 路径重复或无效：{slug}")
+        seen_slugs.add(slug)
+        if mod["author"] not in authors:
+            raise ValueError(f"{slug}：作者必须先加入作者列表。")
+        if not re.fullmatch(r"[a-z0-9-]+\.webp", mod["cover"]) or not (ROOT / "assets" / mod["cover"]).is_file():
+            raise ValueError(f"{slug}：封面文件缺失或不在 assets 中。")
+        seen_versions = set()
+        if not mod["releases"]:
+            raise ValueError(f"{slug}：至少需要一条版本记录。")
+        for release in mod["releases"]:
+            version = release["version"]
+            version_parts(version)
+            if version in seen_versions:
+                raise ValueError(f"{slug}：版本 {version} 重复。")
+            seen_versions.add(version)
+            if date.fromisoformat(release["date"]).isoformat() != release["date"]:
+                raise ValueError(f"{slug} {version}：请使用 YYYY-MM-DD 日期格式。")
+            if not release["notes"].strip():
+                raise ValueError(f"{slug} {version}：请填写更新内容。")
+            validate_download(release["download"])
+        mod["releases"].sort(key=lambda release: version_parts(release["version"]), reverse=True)
+    return catalog, authors
+
+
+def build(output, catalog_path):
+    catalog, authors = load_catalog(catalog_path)
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "index.html").write_text(homepage(catalog), encoding="utf-8")
+    (output / ".nojekyll").touch()
+    shutil.copytree(ROOT / "assets", output / "assets", dirs_exist_ok=True)
+    for mod in catalog["mods"]:
+        folder = output / "mods" / mod["slug"]
+        folder.mkdir(parents=True, exist_ok=True)
+        page = detail_page(mod, authors[mod["author"]])
+        (folder / "index.html").write_text(page, encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate static FEFW Mod pages.")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist")
+    parser.add_argument("--catalog", type=Path, default=ROOT / "catalog.json")
+    args = parser.parse_args()
+    build(args.output, args.catalog)
+
+
+if __name__ == "__main__":
+    main()
