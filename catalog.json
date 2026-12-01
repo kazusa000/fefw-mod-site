@@ -22,6 +22,12 @@
       ],
       "releases": [
         {
+          "version": "v1.1.0",
+          "date": "2026-12-01",
+          "notes": "1. 修复了职业头像问题。\n2. 修复了战车在城内行走的问题。",
+          "download": "https://pan.quark.cn/s/523642987ece?pwd=8Q82"
+        },
+        {
           "version": "v1.0.0",
           "date": "2026-12-01",
           "notes": "站内首发。收录 199 个模型、26 个职业和 12 个神将。具体安装步骤见 B 站演示。",
@@ -47,6 +53,12 @@
       ],
       "guide": "把角色包解压至游戏目录的 mods，确认已安装匹配的 FEFW_RuntimePatcher。首次安装本包的代码补丁时，在启动器中运行 Set up，完成后点 Play。进入第 1 部后，可在转职商人旁下楼左转的空地招募角色。",
       "releases": [
+        {
+          "version": "v1.1.0",
+          "date": "2026-12-01",
+          "notes": "1. 修复了特技图标和纹章图标问题。\n2. 修复了部分习得表缺失的问题。\n3. 修复了遗产武器过弱且无法强化的问题。",
+          "download": "https://pan.quark.cn/s/a620dc1cdafe?pwd=YvtX"
+        },
         {
           "version": "v1.0.0",
           "date": "2026-12-01",
