@@ -59,12 +59,13 @@ def document(title, main, description="", root="./"):
 
 
 def card(mod):
-    recent = mod["releases"][0]
+    releases = mod.get("releases", [])
+    badge = releases[0]["version"] if releases else "独立工具"
     return f"""
 <a class="card card--{escape(mod['slug'])}" href="./mods/{escape(mod['slug'])}/">
   <img src="./assets/{escape(mod['cover'])}" alt="" loading="lazy">
   <div class="card-info">
-    <div class="card-meta"><span>{escape(mod["category"])}</span><span class="version-tag">{escape(recent["version"])}</span></div>
+    <div class="card-meta"><span>{escape(mod["category"])}</span><span class="version-tag">{escape(badge)}</span></div>
     <h4>{escape(mod_title(mod))}</h4>
     <p>{escape(" · ".join(mod["highlights"]))}</p>
     <span class="card-action">查看与下载</span>
@@ -90,7 +91,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>职业扩展、风花雪月角色与开发者测试工具。</p>
+        <p>职业扩展、风花雪月角色、存档编辑器与开发者测试工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -105,16 +106,20 @@ def homepage(catalog):
 
 def detail_page(mod, author):
     root = "../../"
-    latest = mod["releases"][0]
+    history = mod.get("releases", [])
+    latest = history[0] if history else None
+    download = latest["download"] if latest else mod["download"]
     label = mod_title(mod)
-    version = escape(latest["version"])
-    extract_code = parse_qs(urlsplit(latest["download"]).query).get("pwd", [""])[0]
+    version = f'<p>当前版本 <strong class="version-tag">{escape(latest["version"])}</strong></p>' if latest else ""
+    extract_code = parse_qs(urlsplit(download).query).get("pwd", [""])[0]
+    source = f'<a class="button outline" href="{escape(mod["source"])}" rel="noopener noreferrer">GitHub 源码与说明</a>' if mod.get("source") else ""
+    download_title = "下载 Mod" if latest else "下载工具"
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
     guide = f'<section class="prose"><h2>安装与使用</h2><p>{escape(mod["guide"])}</p></section>' if mod.get("guide") else ""
     facts = "".join(f"<li>{escape(fact)}</li>" for fact in mod["highlights"])
     releases = []
-    for release in mod["releases"]:
+    for release in history:
         published = escape(release["date"])
         releases.append(f"""
 <article class="release">
@@ -122,6 +127,7 @@ def detail_page(mod, author):
   <p>{escape(release["notes"])}</p>
   <a class="text-link" href="{escape(release["download"])}" rel="noopener noreferrer">下载此版本</a>
 </article>""")
+    release_section = '<section class="prose"><h2>版本记录</h2>' + "".join(releases) + "</section>" if releases else ""
     return document(label, f"""
 <main id="content" class="wrap detail detail--{escape(mod['slug'])}">
   <nav class="breadcrumbs" aria-label="当前位置"><a href="{root}#mods">全部 Mod</a><span aria-hidden="true">/</span>{escape(label)}</nav>
@@ -133,17 +139,18 @@ def detail_page(mod, author):
       <figure><img src="{root}assets/{escape(mod["cover"])}" alt="{escape(label)}展示图"></figure>
     </header>
     <aside class="download-box" aria-labelledby="download-title">
-      <h2 id="download-title">下载 Mod</h2>
-      <p>当前版本 <strong class="version-tag">{version}</strong></p>
-      <a class="button primary" href="{escape(latest["download"])}" rel="noopener noreferrer">夸克网盘下载</a>
+      <h2 id="download-title">{download_title}</h2>
+      {version}
+      <a class="button primary" href="{escape(download)}" rel="noopener noreferrer">夸克网盘下载</a>
       {code}
       <a class="button outline" href="{escape(mod["video"])}" rel="noopener noreferrer">{escape(mod["video_label"])}</a>
+      {source}
       <p class="author-name">作者 <a class="text-link" href="{escape(author["bilibili"])}">{escape(author["name"])}</a></p>
     </aside>
     <div class="detail-body">
       <ul class="facts">{facts}</ul>
       {guide}
-      <section class="prose"><h2>版本记录</h2>{"".join(releases)}</section>
+      {release_section}
     </div>
   </div>
 </main>""", mod["description"], root=root)
@@ -162,12 +169,19 @@ def load_catalog(path):
         seen_slugs.add(slug)
         if mod["author"] not in authors:
             raise ValueError(f"{slug}：作者必须先加入作者列表。")
-        if not re.fullmatch(r"[a-z0-9-]+\.webp", mod["cover"]) or not (ROOT / "assets" / mod["cover"]).is_file():
+        if not re.fullmatch(r"[a-z0-9-]+\.(?:webp|svg)", mod["cover"]) or not (ROOT / "assets" / mod["cover"]).is_file():
             raise ValueError(f"{slug}：封面文件缺失或不在 assets 中。")
         seen_versions = set()
-        if not mod["releases"]:
-            raise ValueError(f"{slug}：至少需要一条版本记录。")
-        for release in mod["releases"]:
+        releases = mod.get("releases", [])
+        if mod.get("source") and not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/?", mod["source"]):
+            raise ValueError(f"{slug}：源码链接必须指向公开 GitHub 仓库。")
+        if not releases:
+            if not mod.get("download"):
+                raise ValueError(f"{slug}：至少需要一条版本记录或一个独立工具下载链接。")
+            validate_download(mod["download"])
+        elif mod.get("download"):
+            raise ValueError(f"{slug}：独立下载链接不能和版本记录并用。")
+        for release in releases:
             version = release["version"]
             version_parts(version)
             if version in seen_versions:
@@ -178,7 +192,7 @@ def load_catalog(path):
             if not release["notes"].strip():
                 raise ValueError(f"{slug} {version}：请填写更新内容。")
             validate_download(release["download"])
-        mod["releases"].sort(key=lambda release: version_parts(release["version"]), reverse=True)
+        releases.sort(key=lambda release: version_parts(release["version"]), reverse=True)
     return catalog, authors
 
 
