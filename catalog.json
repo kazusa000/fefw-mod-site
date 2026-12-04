@@ -96,6 +96,24 @@
           "download": "https://pan.quark.cn/s/88ca7435f298?pwd=DpvU"
         }
       ]
+    },
+    {
+      "slug": "save-editor",
+      "author": "Touma丶Kazusa丶",
+      "title": "万缕千丝存档编辑器",
+      "category": "存档工具",
+      "description": "适用于 PC 转译版的 Windows x64 工具。可以制造新存档、调整路线进度和队伍，也可以备份和切换存档。",
+      "cover": "save-editor.svg",
+      "video": "https://www.bilibili.com/video/BV1DBk4zJEzn/",
+      "video_label": "B 站演示",
+      "highlights": [
+        "制造新档",
+        "编辑章节与队伍",
+        "备份与切换存档"
+      ],
+      "guide": "完整解压 Windows x64 便携包后，双击「启动.cmd」，选择含 fefw.ini 的 PC 游戏目录。写回存档或切换主存档前，请先关闭游戏。",
+      "download": "https://pan.quark.cn/s/b7f4094bb6fe?pwd=Aiia",
+      "source": "https://github.com/kazusa000/fefw-save-maker"
     }
   ]
 }
