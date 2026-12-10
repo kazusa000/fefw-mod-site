@@ -116,7 +116,10 @@ def detail_page(mod, author):
     download_title = "下载 Mod" if latest else "下载工具"
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
-    guide = f'<section class="prose"><h2>安装与使用</h2><p>{escape(mod["guide"])}</p></section>' if mod.get("guide") else ""
+    guide = ""
+    if mod.get("guide"):
+        paragraphs = "".join(f"<p>{escape(line)}</p>" for line in mod["guide"].splitlines() if line.strip())
+        guide = f'<section class="prose"><h2>安装与使用</h2>{paragraphs}</section>'
     facts = "".join(f"<li>{escape(fact)}</li>" for fact in mod["highlights"])
     releases = []
     for release in history:
