@@ -91,7 +91,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>职业扩展、风花雪月角色、存档编辑器与开发者测试工具。</p>
+        <p>职业扩展、风花雪月与 Engage 角色、存档与测试工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -112,6 +112,10 @@ def detail_page(mod, author):
     label = mod_title(mod)
     version = f'<p>当前版本 <strong class="version-tag">{escape(latest["version"])}</strong></p>' if latest else ""
     extract_code = parse_qs(urlsplit(download).query).get("pwd", [""])[0]
+    video = ""
+    if mod.get("video"):
+        video_label = mod.get("video_label") or "B 站演示"
+        video = f'<a class="button outline" href="{escape(mod["video"])}" rel="noopener noreferrer">{escape(video_label)}</a>'
     source = f'<a class="button outline" href="{escape(mod["source"])}" rel="noopener noreferrer">GitHub 源码与说明</a>' if mod.get("source") else ""
     download_title = "下载 Mod" if latest else "下载工具"
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
@@ -146,7 +150,7 @@ def detail_page(mod, author):
       {version}
       <a class="button primary" href="{escape(download)}" rel="noopener noreferrer">夸克网盘下载</a>
       {code}
-      <a class="button outline" href="{escape(mod["video"])}" rel="noopener noreferrer">{escape(mod["video_label"])}</a>
+      {video}
       {source}
       <p class="author-name">作者 <a class="text-link" href="{escape(author["bilibili"])}">{escape(author["name"])}</a></p>
     </aside>
