@@ -99,6 +99,31 @@
       ]
     },
     {
+      "slug": "engage",
+      "author": "Touma丶Kazusa丶",
+      "title": "万缕千丝扩展包第三弹",
+      "subtitle": "Engage 篇",
+      "category": "角色扩展",
+      "description": "87 名《火焰纹章 Engage》角色登场（含 23 位历代纹章士），配备 87 项独立个人特技与专属图标、全员 10 组动态表情、2,477 条日语原声与 5,568 句据点日语对白（附 TTS 开关.cmd，可随时关闭合成语音）。收录 39 件专属手持武器，含三段锻造强化与对应战技。",
+      "cover": "third.webp",
+      "highlights": [
+        "87 名可招募角色",
+        "39 件专属武器与战技",
+        "87 项个人特技",
+        "全员 10 组动态表情",
+        "日语原声与据点对白"
+      ],
+      "guide": "把压缩包里的 TK_Engage_Character 与 FEFW_RuntimePatcher 两个文件夹一并解压到游戏目录的 mods，升级时覆盖旧文件。首次安装和每次覆盖升级后，都必须在启动器中运行一次 Set up，完成后再点 Play。\n本角色包仅支持万缕千丝 PC 原生运行，Switch 模拟器无法加载所需的 Windows 原生 DLL。\n在鞑古席翁上城区与 Engage 招募联络人交谈，即可打开 87 人滚动招募名册。本角色包可以独立运行，无需安装风花雪月合集，也兼容与风花雪月合集共载和沿用旧档。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-11",
+          "notes": "1. 收录 87 名《火焰纹章 Engage》可招募角色，含 23 位历代纹章士。全员以 1 级贵族起步，采用 390% 成长养成体系，配备 87 项独立生效的个人特技与专属图标。\n2. 全员配备 10 组动态表情动画，接入 2,477 条日语原声与 5,568 句据点、设施及招募日语对白。附带 TTS 开关.cmd，可随时开关合成语音。\n3. 收录 39 件专属毕业手持武器，初次招募时由角色自带，含对应战技及第三部起的 +1、+2、+3 三段锻造强化链。\n4. 配套 FEFW_RuntimePatcher v0.3.3 x86-64 baseline 便携运行时，零 AVX2 和 AVX-512 依赖。",
+          "download": "https://pan.quark.cn/s/1641083c1ed7?pwd=5Tq9"
+        }
+      ]
+    },
+    {
       "slug": "test-arena",
       "author": "Touma丶Kazusa丶",
       "title": "角色测试场",
