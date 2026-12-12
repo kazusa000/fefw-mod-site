@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=1">
+  <link rel="stylesheet" href="{root}assets/site.css?v=3">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -61,6 +61,7 @@ def document(title, main, description="", root="./"):
 def card(mod):
     releases = mod.get("releases", [])
     badge = releases[0]["version"] if releases else "独立工具"
+    action = "查看详情" if releases and releases[0]["download"] is None else "查看与下载"
     return f"""
 <a class="card card--{escape(mod['slug'])}" href="./mods/{escape(mod['slug'])}/">
   <img src="./assets/{escape(mod['cover'])}" alt="" loading="lazy">
@@ -68,7 +69,7 @@ def card(mod):
     <div class="card-meta"><span>{escape(mod["category"])}</span><span class="version-tag">{escape(badge)}</span></div>
     <h4>{escape(mod_title(mod))}</h4>
     <p>{escape(" · ".join(mod["highlights"]))}</p>
-    <span class="card-action">查看与下载</span>
+    <span class="card-action">{action}</span>
   </div>
 </a>"""
 
@@ -91,7 +92,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>职业扩展、风花雪月与 Engage 角色、存档与测试工具。</p>
+        <p>风花雪月合集完整版、Engage 角色、职业扩展与存档工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -111,13 +112,29 @@ def detail_page(mod, author):
     download = latest["download"] if latest else mod["download"]
     label = mod_title(mod)
     version = f'<p>当前版本 <strong class="version-tag">{escape(latest["version"])}</strong></p>' if latest else ""
-    extract_code = parse_qs(urlsplit(download).query).get("pwd", [""])[0]
+    extract_code = parse_qs(urlsplit(download or "").query).get("pwd", [""])[0]
     video = ""
     if mod.get("video"):
         video_label = mod.get("video_label") or "B 站演示"
         video = f'<a class="button outline" href="{escape(mod["video"])}" rel="noopener noreferrer">{escape(video_label)}</a>'
     source = f'<a class="button outline" href="{escape(mod["source"])}" rel="noopener noreferrer">GitHub 源码与说明</a>' if mod.get("source") else ""
+    if download:
+        primary = f'<a class="button primary" href="{escape(download)}" rel="noopener noreferrer">夸克网盘下载</a>'
+    else:
+        primary = '<p class="code">下载待开放</p>'
+    archive = latest.get("archive") if latest else None
+    verification = ""
+    if archive:
+        verification = f"""
+      <div class="archive">
+        <p>{escape(archive["filename"])}</p>
+        <p>{archive["bytes"]:,} 字节</p>
+        <p>SHA-256</p>
+        <code>{escape(archive["sha256"])}</code>
+      </div>"""
     download_title = "下载 Mod" if latest else "下载工具"
+    if archive:
+        download_title = "下载单份完整版"
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
     guide = ""
@@ -128,11 +145,16 @@ def detail_page(mod, author):
     releases = []
     for release in history:
         published = escape(release["date"])
+        link = release["download"]
+        action = (f'<a class="text-link" href="{escape(link)}" rel="noopener noreferrer">下载此版本</a>'
+                  if link else '<span>下载待开放</span>')
+        if release is latest and archive:
+            action = ""
         releases.append(f"""
 <article class="release">
   <h3>{escape(release["version"])} <time datetime="{published}">{published}</time></h3>
   <p>{escape(release["notes"])}</p>
-  <a class="text-link" href="{escape(release["download"])}" rel="noopener noreferrer">下载此版本</a>
+  {action}
 </article>""")
     release_section = '<section class="prose"><h2>版本记录</h2>' + "".join(releases) + "</section>" if releases else ""
     return document(label, f"""
@@ -148,8 +170,9 @@ def detail_page(mod, author):
     <aside class="download-box" aria-labelledby="download-title">
       <h2 id="download-title">{download_title}</h2>
       {version}
-      <a class="button primary" href="{escape(download)}" rel="noopener noreferrer">夸克网盘下载</a>
+      {primary}
       {code}
+      {verification}
       {video}
       {source}
       <p class="author-name">作者 <a class="text-link" href="{escape(author["bilibili"])}">{escape(author["name"])}</a></p>
@@ -163,7 +186,7 @@ def detail_page(mod, author):
 </main>""", mod["description"], root=root)
 
 
-def load_catalog(path):
+def load_catalog(path, *, preview=False):
     catalog = json.loads(path.read_text(encoding="utf-8"))
     authors = {author["name"]: author for author in catalog["authors"]}
     if len(authors) != len(catalog["authors"]):
@@ -198,13 +221,23 @@ def load_catalog(path):
                 raise ValueError(f"{slug} {version}：请使用 YYYY-MM-DD 日期格式。")
             if not release["notes"].strip():
                 raise ValueError(f"{slug} {version}：请填写更新内容。")
-            validate_download(release["download"])
+            if "archive" in release:
+                archive = release["archive"]
+                if (not re.fullmatch(r"[^/\\]+-" + re.escape(version) + r"\.zip", archive["filename"])
+                        or type(archive["bytes"]) is not int or archive["bytes"] <= 0
+                        or not re.fullmatch(r"[a-fA-F0-9]{64}", archive["sha256"])):
+                    raise ValueError(f"{slug} {version}：请核对文件名、字节数和 SHA-256。")
+            if release["download"] is None:
+                if not preview:
+                    raise ValueError(f"{slug} {version}：请补齐夸克链接，或用 --preview 本地预览。")
+            else:
+                validate_download(release["download"])
         releases.sort(key=lambda release: version_parts(release["version"]), reverse=True)
     return catalog, authors
 
 
-def build(output, catalog_path):
-    catalog, authors = load_catalog(catalog_path)
+def build(output, catalog_path, *, preview=False):
+    catalog, authors = load_catalog(catalog_path, preview=preview)
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(homepage(catalog), encoding="utf-8")
     (output / ".nojekyll").touch()
@@ -220,8 +253,9 @@ def main():
     parser = argparse.ArgumentParser(description="Generate static FEFW Mod pages.")
     parser.add_argument("--output", type=Path, default=ROOT / "dist")
     parser.add_argument("--catalog", type=Path, default=ROOT / "catalog.json")
+    parser.add_argument("--preview", action="store_true", help="本地预览尚未填写下载链接的版本")
     args = parser.parse_args()
-    build(args.output, args.catalog)
+    build(args.output, args.catalog, preview=args.preview)
 
 
 if __name__ == "__main__":
