@@ -113,8 +113,14 @@
         "全员 10 组动态表情",
         "日语原声与据点对白"
       ],
-      "guide": "把压缩包里的 TK_Engage_Character 与 FEFW_RuntimePatcher 两个文件夹一并解压到游戏目录的 mods，升级时覆盖旧文件。首次安装和每次覆盖升级后，都必须在启动器中运行一次 Set up，完成后再点 Play。\n本角色包仅支持万缕千丝 PC 原生运行，Switch 模拟器无法加载所需的 Windows 原生 DLL。\n在鞑古席翁上城区与 Engage 招募联络人交谈，即可打开 87 人滚动招募名册。本角色包可以独立运行，无需安装风花雪月合集，也兼容与风花雪月合集共载和沿用旧档。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
+      "guide": "把压缩包里的 TK_Engage_Character 与 FEFW_RuntimePatcher 两个文件夹一并解压到游戏目录的 mods。升级时请同时覆盖这两个文件夹，包括 FEFW_RuntimePatcher 中的 DLL、reliance_unsigned.pchtxt 和 reliance_unsigned.sites。\n首次安装后必须在启动器中运行 Set up，每次覆盖升级后也必须重新运行 Set up，补丁才能生效。完成后再点 Play。\n本角色包仅支持万缕千丝 PC 原生运行，Switch 模拟器无法加载所需的 Windows 原生 DLL。\n在鞑古席翁上城区与 Engage 招募联络人交谈，即可打开 87 人滚动招募名册。本角色包可以独立运行，无需安装风花雪月合集，也兼容与风花雪月合集共载和沿用旧档。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
       "releases": [
+        {
+          "version": "v1.0.3",
+          "date": "2026-12-12",
+          "notes": "1. 修复 87 名 Engage 角色的个人特技分类。原位修正 34 项被动特技的类型，将 5 项架势特技的被动效果与架势动作分开，并修正女琉尔个人特技的 Partner 顺位。\n2. 配套升级至 FEFW_RuntimePatcher v0.3.4。修复合并后的 Reliance.bin 超过 256 行时，战后支援结算因配对索引有符号越界而闪退的问题。安全上限提高至 362 行，新增版本与容量检查，兼容旧存档。\n\nEngage角色包mod-解压放到mods下面-12122026-1701.zip（1,021,685,458 字节）\nSHA-256 40E5263BDF7FAC370270A5F7A22BA1082E40383554B6E6CFCEB566195ACA9009",
+          "download": "https://pan.quark.cn/s/1641083c1ed7?pwd=5Tq9"
+        },
         {
           "version": "v1.0.2",
           "date": "2026-12-12",
