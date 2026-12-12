@@ -53,7 +53,7 @@
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月篇",
       "category": "角色地图扩展",
-      "description": "72 名《风花雪月》角色登场，配 1,030 组 4K 动态表情、4,608 句日语对白与 69 人战场日语原声，支持 31 人整备切换五年前/五年后外观与 8 名主角战场变身；另含 11 件英雄遗产及对应战技，同包附带 27 张《风花雪月》经典战场地图。",
+      "description": "在主城招募 72 名《风花雪月》角色，或从蕾雅的告示板进入 27 张原作战场。合集包含 1,030 组 4K 动态表情、4,608 句日语对白与 69 人战场原声，支持 31 人整备换装和 8 人战场变身，另有 11 件英雄遗产及对应战技。想从序章一路打到四线结局，请再安装《异史织录 I》。",
       "cover": "second.webp",
       "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
       "video_label": "B 站演示与安装",
@@ -64,8 +64,14 @@
         "4,608 句对白与战场原声",
         "31 人换装 · 战场变身 · 11 件遗产"
       ],
-      "guide": "首次安装和每次覆盖升级后，都必须在启动器中运行一次 Set up，完成后再点 Play。把压缩包里的 TK_Three_House_Character、TK_Three_house_map 与 FEFW_RuntimePatcher 三个文件夹一并解压到游戏目录的 mods，升级时覆盖旧文件。\n本合集仅支持万缕千丝 PC 原生运行。Ryujinx、Yuzu、Eden、Suyu 等 Switch 模拟器无法加载 Windows 原生 DLL。即使据点里能看到贝老师，招募名单和依赖 DLL 的功能也无法生效。\n如果据点里能看到贝老师，但交谈打不开招募名单，请先重跑 Set up。旧版生成的游戏程序可能缺少新版所需的原生钩子位点。如果重跑后仍打不开，请打开游戏根目录的 nxrt.log，搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。\n在据点上参道转职商人旁下楼左转，与常驻贝雷丝交谈可打开 72 人滚动招募名册。与同层的蕾雅交谈可进入 27 张风花雪月战场。整备界面支持 31 名角色切换五年前/五年后或导师/觉醒外观。如需关闭合成对白，可双击 mods/TK_Three_House_Character 内的 TTS 开关.cmd。",
+      "guide": "退出游戏。首次安装或从旧版升级到 v3.0.0，请全新安装。先将旧版同名文件夹移出 mods，再把合集里的 TK_Three_House_Character、TK_Three_house_map 和 FEFW_RuntimePatcher 三个文件夹一并解压到 mods 下。\n本包自带 FEFW_RuntimePatcher v0.3.4。运行时只保留一份，不要用旧版覆盖。首次安装和每次更新后，都必须在启动器重新运行 Set up，完成后再点 Play。\n本合集仅支持万缕千丝 PC 原生运行。Ryujinx、Yuzu、Eden、Suyu 等 Switch 模拟器无法加载 Windows 原生 DLL。即使据点里能看到贝老师，招募名单和依赖 DLL 的功能也无法生效。\n如果据点里能看到贝老师，但交谈打不开招募名单，请先重跑 Set up。旧版生成的游戏程序可能缺少新版所需的原生钩子位点。如果重跑后仍打不开，请打开游戏根目录的 nxrt.log，搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。\n在据点上参道转职商人旁下楼左转，与常驻贝雷丝交谈可打开 72 人滚动招募名册。与同层的蕾雅交谈可进入 27 张风花雪月战场。整备界面支持 31 名角色切换五年前/五年后或导师/觉醒外观。如需关闭合成对白，可双击 mods/TK_Three_House_Character 内的 TTS 开关.cmd。",
       "releases": [
+        {
+          "version": "v3.0.0",
+          "date": "2026-12-12",
+          "notes": "1. 新增《异史织录 I · 风花雪月》所需的 11 套剧情模型和 100 页 4K 人物表情，包含学院期罗德利古与朱迪特。剧情造型不占招募名额。\n2. 内含 27 张独立战场与 FEFW_RuntimePatcher v0.3.4。可单独游玩角色与战场，四线主线战役需另装。\n3. 本次为全量包，从旧版升级请按上方说明全新安装。\n\n风花雪月合集mod-解压放到mods下面-v3.0.0.zip（9,489,994,562 字节）\nSHA-256 A82288623B06BD42A4A9DF25951FDA32BAA8768B1A4769EAC722E42598BBCC46",
+          "download": null
+        },
         {
           "version": "v2.0.2",
           "date": "2026-12-09",
@@ -95,6 +101,38 @@
           "date": "2026-12-01",
           "notes": "站内首发。收录 26 名高清重置角色、260 组表情动画、1,664 句日语配音、11 件遗产武器及对应战技。",
           "download": "https://pan.quark.cn/s/87b09c7e7271?pwd=hht6"
+        }
+      ],
+      "related": {
+        "slug": "three-house-echoes",
+        "label": "可选战役 · 异史织录 I"
+      }
+    },
+    {
+      "slug": "three-house-echoes",
+      "author": "Touma丶Kazusa丶",
+      "title": "异史织录 I",
+      "subtitle": "风花雪月",
+      "category": "主线战役",
+      "description": "在加尔格·玛库选择执教的学级，带着自己的队伍走过学园篇的 13 战。五年后，与昔日学生重逢，在红花、苍月、翠风或银雪之章迎来各自的结局。全线收录简中对白、日语原声与 67 段影片。",
+      "cover": "three-house-echoes.webp",
+      "highlights": [
+        "四条路线与结局",
+        "48 个主线战斗节点",
+        "69 个 2K 剧情舞台",
+        "简中对白与日语原声"
+      ],
+      "related": {
+        "slug": "three-houses",
+        "label": "必装 · 风花雪月合集 v3.0.0"
+      },
+      "guide": "仅支持《万缕千丝》PC 转译版 v1.1.1。退出游戏，先按风花雪月合集 v3.0.0 的说明安装角色、地图和 FEFW_RuntimePatcher v0.3.4。旧版合集请先升级。\n将战役包中的 TK_ThreeHouseEchoes 解压到游戏的 mods 目录，与合集的三个文件夹并列。确认能看到 mods/TK_ThreeHouseEchoes/manifest.json。首次安装和每次更新后，在启动器重新运行 Set up，完成后再点 Play。\n在主城蕾雅旁与涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。\n战役进度另存于存档目录的 TK_ThreeHouseEchoes/expeditions.db，迁移存档时请一并保留。",
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-12",
+          "notes": "1. 从序章到终战，红花全程 19 战，苍月和翠风各 23 战，银雪 22 战。四线共用学园篇，通关后可在涅梅西斯处查看结局画廊、领取首通奖励。\n2. 69 个剧情舞台采用 2K 背景，保留 4K 人物表情。老师可在演出中直接作答，跳过演出仍需确认必答选项。\n3. 大地图支持「章节跳转」，临时章节进度只保留到回城，角色与物资仍与主线共用。在正式战役中使用「一键胜利」会保存战果。\n\n异史织录I风花雪月mod-解压放到mods下面-v1.0.0.zip（5,889,638,190 字节）\nSHA-256 0185FC0F9277AF8B917652C47722F3CF83280E762C5B9FF7998DA1CDBBE9D8F6",
+          "download": null
         }
       ]
     },

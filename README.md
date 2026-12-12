@@ -1,6 +1,6 @@
 # 万缕千丝 Mod 发布站
 
-在 [发布站](https://kazusa000.github.io/fefw-mod-site/) 浏览扩展包第一弹、风花雪月篇和角色测试场的版本记录与夸克下载链接，也可以找到独立存档编辑器的便携包、演示和源码。
+在 [发布站](https://kazusa000.github.io/fefw-mod-site/) 浏览职业扩展、风花雪月篇、《异史织录 I · 风花雪月》主线战役、Engage 篇和角色测试场的版本记录与夸克下载链接，也可以找到独立存档编辑器的便携包、演示和源码。
 
 ## 发布更新
 
@@ -10,12 +10,16 @@
 
 没有单独版本记录的工具可以填写独立的 `download` 链接，并用 `source` 指向公开的 GitHub 源码仓库。
 
+关联模组可用 `related` 指定目标 `slug` 和按钮文字 `label`，例如从战役页指向必装的角色地图合集。
+
 ## 本地预览
+
+待发布版本的 `download` 可暂填 `null`。本地预览将显示「下载待开放」，保留历史版本的下载链接。正式构建 `python build.py` 会拒绝缺少链接的版本。上线前请填入各包的实际夸克链接，核对日期、文件名、字节数和 SHA-256。
 
 在仓库目录运行以下命令，然后在浏览器打开 [本地预览](http://127.0.0.1:8000/)。
 
 ```sh
-python build.py
+python build.py --preview
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
