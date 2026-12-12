@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=2">
+  <link rel="stylesheet" href="{root}assets/site.css?v=3">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -92,7 +92,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>风花雪月四线战役、Engage 角色、职业扩展与存档工具。</p>
+        <p>风花雪月合集完整版、Engage 角色、职业扩展与存档工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -122,10 +122,19 @@ def detail_page(mod, author):
         primary = f'<a class="button primary" href="{escape(download)}" rel="noopener noreferrer">夸克网盘下载</a>'
     else:
         primary = '<p class="code">下载待开放</p>'
-    related = ""
-    if link := mod.get("related"):
-        related = f'<a class="button outline" href="../{escape(link["slug"])}/">{escape(link["label"])}</a>'
+    archive = latest.get("archive") if latest else None
+    verification = ""
+    if archive:
+        verification = f"""
+      <div class="archive">
+        <p>{escape(archive["filename"])}</p>
+        <p>{archive["bytes"]:,} 字节</p>
+        <p>SHA-256</p>
+        <code>{escape(archive["sha256"])}</code>
+      </div>"""
     download_title = "下载 Mod" if latest else "下载工具"
+    if archive:
+        download_title = "下载单份完整版"
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
     guide = ""
@@ -139,6 +148,8 @@ def detail_page(mod, author):
         link = release["download"]
         action = (f'<a class="text-link" href="{escape(link)}" rel="noopener noreferrer">下载此版本</a>'
                   if link else '<span>下载待开放</span>')
+        if release is latest and archive:
+            action = ""
         releases.append(f"""
 <article class="release">
   <h3>{escape(release["version"])} <time datetime="{published}">{published}</time></h3>
@@ -161,7 +172,7 @@ def detail_page(mod, author):
       {version}
       {primary}
       {code}
-      {related}
+      {verification}
       {video}
       {source}
       <p class="author-name">作者 <a class="text-link" href="{escape(author["bilibili"])}">{escape(author["name"])}</a></p>
@@ -210,16 +221,18 @@ def load_catalog(path, *, preview=False):
                 raise ValueError(f"{slug} {version}：请使用 YYYY-MM-DD 日期格式。")
             if not release["notes"].strip():
                 raise ValueError(f"{slug} {version}：请填写更新内容。")
+            if "archive" in release:
+                archive = release["archive"]
+                if (not re.fullmatch(r"[^/\\]+-" + re.escape(version) + r"\.zip", archive["filename"])
+                        or type(archive["bytes"]) is not int or archive["bytes"] <= 0
+                        or not re.fullmatch(r"[a-fA-F0-9]{64}", archive["sha256"])):
+                    raise ValueError(f"{slug} {version}：请核对文件名、字节数和 SHA-256。")
             if release["download"] is None:
                 if not preview:
                     raise ValueError(f"{slug} {version}：请补齐夸克链接，或用 --preview 本地预览。")
             else:
                 validate_download(release["download"])
         releases.sort(key=lambda release: version_parts(release["version"]), reverse=True)
-    for mod in catalog["mods"]:
-        if link := mod.get("related"):
-            if link["slug"] not in seen_slugs or link["slug"] == mod["slug"] or not link["label"].strip():
-                raise ValueError(f'{mod["slug"]}：请检查关联模组和链接文字。')
     return catalog, authors
 
 
