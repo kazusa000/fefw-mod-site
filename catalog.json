@@ -52,9 +52,9 @@
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月合集",
-      "category": "单份完整版",
-      "description": "《异史织录 I · 风花雪月》四线主线、角色和独立战场现已收录在同一个 ZIP 中。在加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
-      "cover": "second.webp",
+      "category": "全量包与差分补丁",
+      "description": "v3.0.1 轻量差分补丁改进了主线队伍读取、敌军等级与开场行动。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
+      "cover": "three-house-echoes.webp",
       "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
       "video_label": "B 站角色与战场演示",
       "highlights": [
@@ -64,8 +64,20 @@
         "69 个 2K 剧情舞台",
         "简中对白与日语原声"
       ],
-      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n只需下载一个 ZIP。请在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-解压放到mods下面-v3.0.0.zip'，将 Hash 与下载区的 SHA-256 逐位核对，大小写不限。若不一致，请重新下载。\n退出游戏。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。首次安装和每次更新后，务必在启动器重新运行 Set up，完成后再点 Play。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n已装 v3.0.0 的玩家只需下载 v3.0.1 差分补丁。新玩家或版本不明的玩家请先安装 v3.0.0 全量包，再打 v3.0.1 补丁。两个 ZIP 在同一夸克分享中。\n完全退出游戏。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.0-to-v3.0.1.zip'。校验全量包时换成全量包文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0 请跳过）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n安装差分补丁。把补丁解压到游戏的 mods 目录，合并 TK_ThreeHouseEchoes 文件夹并直接覆盖同名文件。无需删除旧文件，请勿覆盖存档。确认 mods/TK_ThreeHouseEchoes/exefs/three_house_echoes.dll 已更新。\n确认合集各模组已启用，在启动器重新运行 Set up，完成后再点 Play。新版配置将在下一场主线战斗生效。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
       "releases": [
+        {
+          "version": "v3.0.1",
+          "date": "2026-12-13",
+          "patch_from": "v3.0.0",
+          "notes": "1. 主线读取队伍时，遇到技能表异常会跳过可选技能列表，保留角色、等级和装备。队伍尚未就绪时会在菜单创建后重试一次。\n2. 敌军等级随我方等级最高的十人均级调整，不足十人取全员。杂兵低 1～2 级，具名将领同级，关底首领高 1 级。均级达到 15、25、40 级时提升职业档位，常规近战和弓兵的装备也会升级。\n3. 主线开场仅少量前锋主动靠近，多数守军等我方进入攻击范围后才出动。首领开场守点，剧情增援仍按关卡条件登场。",
+          "download": "https://pan.quark.cn/s/8b1779b7b218?pwd=3NRW",
+          "archive": {
+            "filename": "风花雪月合集mod-差分补丁-v3.0.0-to-v3.0.1.zip",
+            "bytes": 6088847,
+            "sha256": "7c9cef88fa904a0e44fadeea52395fdf3d5a2b14106cbc58f0d48f19932f12ce"
+          }
+        },
         {
           "version": "v3.0.0",
           "date": "2026-12-12",

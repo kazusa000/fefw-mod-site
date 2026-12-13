@@ -10,7 +10,7 @@
 
 没有单独版本记录的工具可以填写独立的 `download` 链接，并用 `source` 指向公开的 GitHub 源码仓库。
 
-风花雪月合集 v3.0.0 只在 `three-houses` 下维护一条发布记录。单份完整版包含运行时、角色、地图与战役。填写一条夸克链接，并用 `archive` 记录 ZIP 的 `filename`、`bytes` 和 `sha256`。
+风花雪月合集的全量包和差分补丁分别在 `three-houses` 下保留版本记录，用 `archive` 记录 ZIP 的 `filename`、`bytes` 和 `sha256`。差分补丁用 `patch_from` 指定所需的全量包版本（如 `v3.0.0`），并与全量包共用夸克链接。下载区将同时显示两份校验信息。
 
 ## 本地预览
 

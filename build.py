@@ -105,6 +105,20 @@ def homepage(catalog):
 </main>""")
 
 
+def archive_info(release, label):
+    archive = release["archive"]
+    size = archive["bytes"]
+    unit = f"{size / 2**30:.2f} GiB" if size >= 2**30 else f"{size / 2**20:.2f} MiB"
+    return f"""
+      <div class="archive">
+        <p><strong>{escape(label)} · {unit}</strong></p>
+        <p>{escape(archive["filename"])}</p>
+        <p>{size:,} 字节</p>
+        <p>SHA-256</p>
+        <code>{escape(archive["sha256"])}</code>
+      </div>"""
+
+
 def detail_page(mod, author):
     root = "../../"
     history = mod.get("releases", [])
@@ -124,17 +138,17 @@ def detail_page(mod, author):
         primary = '<p class="code">下载待开放</p>'
     archive = latest.get("archive") if latest else None
     verification = ""
-    if archive:
-        verification = f"""
-      <div class="archive">
-        <p>{escape(archive["filename"])}</p>
-        <p>{archive["bytes"]:,} 字节</p>
-        <p>SHA-256</p>
-        <code>{escape(archive["sha256"])}</code>
-      </div>"""
     download_title = "下载 Mod" if latest else "下载工具"
-    if archive:
+    if latest and "patch_from" in latest:
+        base_version = latest["patch_from"]
+        base = next(r for r in history if r["version"] == base_version)
+        download_title = "下载差分补丁与全量包"
+        version += f'<p>已装 {base_version} 可直接覆盖补丁并重跑 Set up。新玩家请先安装全量包，再打补丁。</p>'
+        verification = archive_info(latest, f'{base_version} → {latest["version"]} 轻量差分补丁')
+        verification += archive_info(base, f"{base_version} 全量包")
+    elif archive:
         download_title = "下载单份完整版"
+        verification = archive_info(latest, "全量包")
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
     guide = ""
@@ -232,6 +246,15 @@ def load_catalog(path, *, preview=False):
                     raise ValueError(f"{slug} {version}：请补齐夸克链接，或用 --preview 本地预览。")
             else:
                 validate_download(release["download"])
+        by_version = {r["version"]: r for r in releases}
+        for release in releases:
+            if "patch_from" not in release:
+                continue
+            base = by_version.get(release["patch_from"])
+            if (not base or "patch_from" in base or not base.get("archive") or not release.get("archive")
+                    or version_parts(base["version"]) >= version_parts(release["version"])
+                    or (release["download"] and release["download"] != base["download"])):
+                raise ValueError(f'{slug} {release["version"]}：请核对差分补丁的基准全量包、校验信息和共用链接。')
         releases.sort(key=lambda release: version_parts(release["version"]), reverse=True)
     return catalog, authors
 
