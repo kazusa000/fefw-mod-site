@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=3">
+  <link rel="stylesheet" href="{root}assets/site.css?v=4">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -92,7 +92,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>风花雪月合集完整版、Engage 角色、职业扩展与存档工具。</p>
+        <p>风花雪月合集完整版、Engage 角色、职业扩展、存档编辑器与模型截图工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -105,15 +105,15 @@ def homepage(catalog):
 </main>""")
 
 
-def archive_info(release, label):
+def archive_info(release, label=""):
     archive = release["archive"]
     size = archive["bytes"]
     unit = f"{size / 2**30:.2f} GiB" if size >= 2**30 else f"{size / 2**20:.2f} MiB"
+    heading = f'\n        <p><strong>{escape(label)}</strong></p>' if label else ""
     return f"""
-      <div class="archive">
-        <p><strong>{escape(label)} · {unit}</strong></p>
+      <div class="archive">{heading}
         <p>{escape(archive["filename"])}</p>
-        <p>{size:,} 字节</p>
+        <p>{size:,} 字节（约 {unit}）</p>
         <p>SHA-256</p>
         <code>{escape(archive["sha256"])}</code>
       </div>"""
@@ -148,12 +148,17 @@ def detail_page(mod, author):
         verification += archive_info(base, f"{base_version} 全量包")
     elif archive:
         download_title = "下载单份完整版"
-        verification = archive_info(latest, "全量包")
+        verification = archive_info(latest)
+    if mod.get("download_title"):
+        download_title = escape(mod["download_title"])
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
     guide = ""
     if mod.get("guide"):
         paragraphs = "".join(f"<p>{escape(line)}</p>" for line in mod["guide"].splitlines() if line.strip())
+        if mod.get("commands"):
+            commands = escape("\n".join(mod["commands"]))
+            paragraphs += f"<pre><code>{commands}</code></pre>"
         guide = f'<section class="prose"><h2>安装与使用</h2>{paragraphs}</section>'
     facts = "".join(f"<li>{escape(fact)}</li>" for fact in mod["highlights"])
     releases = []

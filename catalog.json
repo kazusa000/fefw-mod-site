@@ -189,6 +189,40 @@
       ]
     },
     {
+      "slug": "tk-viewer",
+      "author": "Touma丶Kazusa丶",
+      "title": "TK-viewer",
+      "subtitle": "TK_ModelViewer CLI",
+      "category": "开发者工具",
+      "description": "面向《万缕千丝》Windows PC 转译版 v1.1.1 的纯命令行模型预览与截图工具，供 Mod 开发者和 AI Agent 调用。工具在后台隐藏游戏窗口，通过游戏原生 Vulkan 管线输出 PNG，无需网页前端。",
+      "cover": "tk-viewer.svg",
+      "highlights": [
+        "命令行截图",
+        "批量对比",
+        "角色 Mod 热重载"
+      ],
+      "download_title": "下载独立绿色版",
+      "guide": "关闭游戏，将压缩包完整解压到单独、可写的本地文件夹。请勿解压到游戏根目录或 mods 目录内。独立绿色版已内置正式版 FEFW_RuntimePatcher PC 0.3.4，不含游戏本体、资源或存档。\n在解压目录打开 PowerShell，将示例路径换成包含 fefw.exe 和 fefw.ini 的游戏目录。先运行 doctor 自检，通过后再运行 render，截图会保存到工具目录下的 review/first.png。\n如果 doctor 提示缺少编译入口，请按包内 README.md 使用自备的 v1.1.1 原始 ExeFS 运行一次 setup，再重新自检。AI Agent 调用示例见 AGENT.md。",
+      "commands": [
+        "$env:TKMV_GAME = 'D:\\Games\\FEFW'",
+        ".\\viewer.cmd doctor",
+        ".\\viewer.cmd render review/first.png --actor 023 --resolution 1080p"
+      ],
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-13",
+          "notes": "支持 1080p、1440p 和 2160p 截图。用 --mod 动态挂载数据驱动的角色 Mod，切换镜头和动作后，可用 compare 在同一镜头下批量对比 2–12 位角色。修改 Mod 后用 reload 热重载，保留当前角色、镜头和动作。",
+          "download": "https://pan.quark.cn/s/08f74b65bce1?pwd=8xxD",
+          "archive": {
+            "filename": "TK_ModelViewer-CLI-独立绿色版-v1.0.0.zip",
+            "bytes": 1221362,
+            "sha256": "097961183CF16F26E6236EB32639B0E7871308297B74B63035542C74A8D0E4E9"
+          }
+        }
+      ]
+    },
+    {
       "slug": "save-editor",
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝存档编辑器",
