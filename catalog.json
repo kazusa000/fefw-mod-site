@@ -165,6 +165,35 @@
       ]
     },
     {
+      "slug": "firesword",
+      "author": "Touma丶Kazusa丶",
+      "title": "烈火之剑合集",
+      "category": "角色扩展",
+      "description": "琳、艾利乌德、海克托尔等 23 名《火焰纹章：烈火之剑》角色登场。与据点上参道平台的琳交谈，即可打开独立招募板。琳入队后，仍可找她招募其他伙伴。全员以 1 级贵族加入，每人九项基础成长率合计 390%。",
+      "cover": "firesword.webp",
+      "highlights": [
+        "23 名可招募角色",
+        "23 项个人特技",
+        "原生动态眼与 2D 动态立绘",
+        "5 套头像",
+        "全中文据点对白与后日谈"
+      ],
+      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。安装前建议将未使用本包的存档另存到独立槽位，保留这份备份。\n使用本包和 PersonSerialPlus 保存过的存档，请始终启用配套插件，切勿卸载插件后回存。如需卸载，请切回安装前的备份槽或开新档。\n旧档跨版本读写尚未完整验证。本版 PSP1 指纹为 7608c535ef7ee3e0。其他指纹的扩展存档请沿用原角色包、插件和编号映射，切勿覆盖或拼接不同的 serials.tsv。\n从夸克网盘的「万缕千丝烈火之剑合集包」下载完整 ZIP。退出游戏，将旧版同名目录移出 mods，再把 TK_Firesword_Character、FEFW_RuntimePatcher 和 PersonSerialPlus 三个目录直接解压到游戏的 mods 文件夹。共用运行时只保留一份。\n确认三个 Mod 均已启用，在启动器中运行 Set up，完成后再点 Play。每次更新后也要重新运行 Set up。",
+      "releases": [
+        {
+          "version": "v1.0.0",
+          "date": "2026-12-14",
+          "notes": "1. TK_Firesword_Character 收录 23 名 3D 角色，全员配备原生动态眼、2D 动态立绘和 5 套头像。重做塞拉的头模、双马尾、衣身和五档眨眼。\n2. 随包提供 FEFW_RuntimePatcher 0.3.4（x86-64 baseline）。首次启动会生成缓存。在 20 个 Mod 的测试环境中，缓存命中后，冷启动至出画的中位耗时从 46.064 秒降至 20.013 秒，缩短约 56.6%。实际耗时因配置和模组组合而异。\n3. 随包提供 PersonSerialPlus 0.1 试验版（x86-64 baseline），突破 255 号上限。编号 256–261 的六名角色各自保存独立状态，与风花雪月合集和 Engage 篇全套混装时编号互不冲突。",
+          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "archive": {
+            "filename": "烈火之剑合集mod-解压放到mods下面-v1.0.0.zip",
+            "bytes": 321360986,
+            "sha256": "3b89300090d319c62a6f6984a5146324cd794ffb03bf57d4779103fbefa0212d"
+          }
+        }
+      ]
+    },
+    {
       "slug": "test-arena",
       "author": "Touma丶Kazusa丶",
       "title": "角色测试场",
