@@ -53,7 +53,7 @@
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月合集",
       "category": "全量包与差分补丁",
-      "description": "v3.0.1 轻量差分补丁改进了主线队伍读取、敌军等级与开场行动。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
+      "description": "v3.0.2 差分热修补丁修复了「马格德雷多之道」破雾时的重复对话、领主登场卡死和跳过后黑屏，也修复了 31 关的战场区域重复触发问题。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
       "cover": "three-house-echoes.webp",
       "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
       "video_label": "B 站角色与战场演示",
@@ -64,8 +64,20 @@
         "69 个 2K 剧情舞台",
         "简中对白与日语原声"
       ],
-      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n已装 v3.0.0 的玩家只需下载 v3.0.1 差分补丁。新玩家或版本不明的玩家请先安装 v3.0.0 全量包，再打 v3.0.1 补丁。两个 ZIP 在同一夸克分享中。\n完全退出游戏。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.0-to-v3.0.1.zip'。校验全量包时换成全量包文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0 请跳过）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n安装差分补丁。把补丁解压到游戏的 mods 目录，合并 TK_ThreeHouseEchoes 文件夹并直接覆盖同名文件。无需删除旧文件，请勿覆盖存档。确认 mods/TK_ThreeHouseEchoes/exefs/three_house_echoes.dll 已更新。\n确认合集各模组已启用，在启动器重新运行 Set up，完成后再点 Play。新版配置将在下一场主线战斗生效。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n三个 ZIP 都在同一夸克分享中。新玩家或版本不明时，请按顺序安装 v3.0.0 全量包 → v3.0.0-to-v3.0.1 差分补丁 → v3.0.1-to-v3.0.2 差分补丁。已装 v3.0.0 请依次安装两个补丁，已装 v3.0.1 只需安装最后一个补丁。\n完全退出游戏和 Viewer。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.1-to-v3.0.2.zip'。校验其他包时换成对应文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0 或 v3.0.1 请跳到安装差分补丁这一步）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n安装差分补丁。按上述顺序将所需补丁逐个解压到游戏的 mods 目录，合并 TK_ThreeHouseEchoes 文件夹并覆盖同名文件。无需删除文件或修改存档。安装完成后，确认 mods/TK_ThreeHouseEchoes/README.md 中写有 v3.0.2。\n确认合集各模组已启用，在启动器重新运行 Set up，等待完成后再点 Play。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
       "releases": [
+        {
+          "version": "v3.0.2",
+          "date": "2026-12-15",
+          "patch_from": "v3.0.1",
+          "notes": "1.「马格德雷多之道」的民兵与库洛德对话每战只触发一次。击破暗魔导师后，先让迷雾散去、领主罗纳特登场，再播放台词，修复登场时卡死和跳过后持续黑屏的问题。\n2. 修复 31 关的战场区域重复触发问题，避免重复对话、计数和增援。调整增援与台词顺序，修复角色死亡后部署异常的隐患。\n3. 调整战中影片的播放时机，避免打断战斗流程。「马格德雷多之道」「女神再生仪式」和「黑风塔」的相关影片移至战后，翠风线梅利塞乌斯的相关影片移至战前。\n4. 修复战斗切换时静音音轨过短可能导致游戏退出的问题。",
+          "download": "https://pan.quark.cn/s/8b1779b7b218?pwd=3NRW",
+          "archive": {
+            "filename": "风花雪月合集mod-差分补丁-v3.0.1-to-v3.0.2.zip",
+            "bytes": 7035923,
+            "sha256": "491ae1dd9841d595daa8cc848593236eb67f893a9af19a68df00e2f5a49c9848"
+          }
+        },
         {
           "version": "v3.0.1",
           "date": "2026-12-13",
