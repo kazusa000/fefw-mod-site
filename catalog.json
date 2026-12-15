@@ -53,7 +53,7 @@
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月合集",
       "category": "全量包与差分补丁",
-      "description": "v3.0.2 差分热修补丁修复了「马格德雷多之道」破雾时的重复对话、领主登场卡死和跳过后黑屏，也修复了 31 关的战场区域重复触发问题。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
+      "description": "v3.0.3 大幅减少了同一场景中连续对白之间的黑屏次数。选好对话选项后，进入下一段剧情前的黑屏等待也明显缩短了。旧存档可从上次读到的对白继续。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
       "cover": "three-house-echoes.webp",
       "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
       "video_label": "B 站角色与战场演示",
@@ -64,8 +64,21 @@
         "69 个 2K 剧情舞台",
         "简中对白与日语原声"
       ],
-      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n三个 ZIP 都在同一夸克分享中。新玩家或版本不明时，请按顺序安装 v3.0.0 全量包 → v3.0.0-to-v3.0.1 差分补丁 → v3.0.1-to-v3.0.2 差分补丁。已装 v3.0.0 请依次安装两个补丁，已装 v3.0.1 只需安装最后一个补丁。\n完全退出游戏和 Viewer。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.1-to-v3.0.2.zip'。校验其他包时换成对应文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0 或 v3.0.1 请跳到安装差分补丁这一步）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n安装差分补丁。按上述顺序将所需补丁逐个解压到游戏的 mods 目录，合并 TK_ThreeHouseEchoes 文件夹并覆盖同名文件。无需删除文件或修改存档。安装完成后，确认 mods/TK_ThreeHouseEchoes/README.md 中写有 v3.0.2。\n确认合集各模组已启用，在启动器重新运行 Set up，等待完成后再点 Play。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n四个 ZIP 都在同一夸克分享中。首次安装或版本不明时，请按顺序安装 v3.0.0 全量包 → v3.0.0-to-v3.0.1 → v3.0.1-to-v3.0.2 → v3.0.2-to-v3.0.3。差分补丁不能单独使用。已装 v3.0.0 请依次安装三个补丁，已装 v3.0.1 请安装后两个，已装 v3.0.2 只需安装最后一个。\n完全退出游戏和 Viewer。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.2-to-v3.0.3.zip'。校验其他包时换成对应文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0、v3.0.1 或 v3.0.2 请跳到安装差分补丁这一步）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n安装差分补丁。按上述顺序将所需补丁逐个解压到游戏的 mods 目录，合并 TK_ThreeHouseEchoes 文件夹并覆盖同名文件。无需删除文件或修改存档。安装完成后，确认 mods/TK_ThreeHouseEchoes/README.md 中写有 v3.0.3，且 mods/TK_ThreeHouseEchoes/exefs 下有 story_cuts.tsv。\n确认合集各模组已启用。从 v3.0.2 升至 v3.0.3，解压覆盖后无需重新运行 Set up。首次安装或本次升级包含 v3.0.1 或 v3.0.2 补丁时，请在启动器重新运行 Set up，等待完成后再点 Play。若启动器提示需要构建，请按提示执行 Set up。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
       "releases": [
+        {
+          "version": "v3.0.3",
+          "date": "2026-12-15",
+          "patch_from": "v3.0.2",
+          "install_hint": "已装 v3.0.2 只需将最后一个补丁解压到游戏的 mods 目录并覆盖同名文件，无需重新运行 Set up。首次安装或从 v3.0.0、v3.0.1 升级时，请按下列顺序安装缺少的包，再运行 Set up。",
+          "notes": "1. 合并部分配乐、角色和舞台相同的连续对白，大幅减少同一场景中频繁切段造成的黑屏。切换舞台、地图或影片时仍保留正常过渡。\n2. 选好对话选项后，进入下一段剧情前的黑屏停顿明显缩短。按 ＋ 可跳过整段演出，遇到提问时请先松开按键，再确认回答。\n3. 兼容旧存档的剧情进度。即使上次读到了合并段的后半段，也能从对应对白继续，无需转换存档。",
+          "download": "https://pan.quark.cn/s/8b1779b7b218?pwd=3NRW",
+          "archive": {
+            "filename": "风花雪月合集mod-差分补丁-v3.0.2-to-v3.0.3.zip",
+            "bytes": 7594332,
+            "sha256": "315475a1b6cc2e54d1edbf483985f085368b0fe7786929cfa1750efabb32d017"
+          }
+        },
         {
           "version": "v3.0.2",
           "date": "2026-12-15",

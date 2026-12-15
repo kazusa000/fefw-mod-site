@@ -146,8 +146,10 @@ def detail_page(mod, author):
             chain.append(by_version[chain[-1]["patch_from"]])
         chain.reverse()
         download_title = "下载差分补丁与全量包"
-        version += (f'<p>已装 {latest["patch_from"]} 只需下载最后一个补丁。'
-                    '新玩家请从全量包开始，按下列顺序安装，已有版本可跳过。安装后重跑 Set up。</p>')
+        hint = latest.get("install_hint") or (
+            f'已装 {latest["patch_from"]} 只需下载最后一个补丁。'
+            '新玩家请从全量包开始，按下列顺序安装，已有版本可跳过。安装后重跑 Set up。')
+        version += f'<p>{escape(hint)}</p>'
         verification = archive_info(chain[0], f'{chain[0]["version"]} 全量包')
         for patch in chain[1:]:
             verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 差分补丁')
