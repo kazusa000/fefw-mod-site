@@ -92,7 +92,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>风花雪月合集完整版、Engage 角色、职业扩展、存档编辑器与模型截图工具。</p>
+        <p>风花雪月合集完整版、Engage 角色、烈火之剑合集、职业扩展、存档编辑器与模型截图工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
