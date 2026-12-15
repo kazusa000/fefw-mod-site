@@ -140,12 +140,17 @@ def detail_page(mod, author):
     verification = ""
     download_title = "下载 Mod" if latest else "下载工具"
     if latest and "patch_from" in latest:
-        base_version = latest["patch_from"]
-        base = next(r for r in history if r["version"] == base_version)
+        by_version = {r["version"]: r for r in history}
+        chain = [latest]
+        while "patch_from" in chain[-1]:
+            chain.append(by_version[chain[-1]["patch_from"]])
+        chain.reverse()
         download_title = "下载差分补丁与全量包"
-        version += f'<p>已装 {base_version} 可直接覆盖补丁并重跑 Set up。新玩家请先安装全量包，再打补丁。</p>'
-        verification = archive_info(latest, f'{base_version} → {latest["version"]} 轻量差分补丁')
-        verification += archive_info(base, f"{base_version} 全量包")
+        version += (f'<p>已装 {latest["patch_from"]} 只需下载最后一个补丁。'
+                    '新玩家请从全量包开始，按下列顺序安装，已有版本可跳过。安装后重跑 Set up。</p>')
+        verification = archive_info(chain[0], f'{chain[0]["version"]} 全量包')
+        for patch in chain[1:]:
+            verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 差分补丁')
     elif archive:
         download_title = "下载单份完整版"
         verification = archive_info(latest)
@@ -256,10 +261,11 @@ def load_catalog(path, *, preview=False):
             if "patch_from" not in release:
                 continue
             base = by_version.get(release["patch_from"])
-            if (not base or "patch_from" in base or not base.get("archive") or not release.get("archive")
+            if (not base or not base.get("archive") or not release.get("archive")
                     or version_parts(base["version"]) >= version_parts(release["version"])
+                    or not release["archive"]["filename"].endswith(f'-{base["version"]}-to-{release["version"]}.zip')
                     or (release["download"] and release["download"] != base["download"])):
-                raise ValueError(f'{slug} {release["version"]}：请核对差分补丁的基准全量包、校验信息和共用链接。')
+                raise ValueError(f'{slug} {release["version"]}：请核对差分补丁的前置版本、文件名、校验信息和共用链接。')
         releases.sort(key=lambda release: version_parts(release["version"]), reverse=True)
     return catalog, authors
 
