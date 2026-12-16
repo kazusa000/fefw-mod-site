@@ -53,7 +53,7 @@
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月合集",
       "category": "全量包与差分补丁",
-      "description": "v3.0.3 大幅减少了同一场景中连续对白之间的黑屏次数。选好对话选项后，进入下一段剧情前的黑屏等待也明显缩短了。旧存档可从上次读到的对白继续。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
+      "description": "v3.0.4 修复了库罗德、艾黛尔贾特等 13 名角色丢失血印的问题。读旧档进入主城后，已入队角色缺失的血印会自动补齐。请在主城保存一次，重启读档后即可保留。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
       "cover": "three-house-echoes.webp",
       "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
       "video_label": "B 站角色与战场演示",
@@ -64,8 +64,21 @@
         "69 个 2K 剧情舞台",
         "简中对白与日语原声"
       ],
-      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n四个 ZIP 都在同一夸克分享中。首次安装或版本不明时，请按顺序安装 v3.0.0 全量包 → v3.0.0-to-v3.0.1 → v3.0.1-to-v3.0.2 → v3.0.2-to-v3.0.3。差分补丁不能单独使用。已装 v3.0.0 请依次安装三个补丁，已装 v3.0.1 请安装后两个，已装 v3.0.2 只需安装最后一个。\n完全退出游戏和 Viewer。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.2-to-v3.0.3.zip'。校验其他包时换成对应文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0、v3.0.1 或 v3.0.2 请跳到安装差分补丁这一步）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n安装差分补丁。按上述顺序将所需补丁逐个解压到游戏的 mods 目录，合并 TK_ThreeHouseEchoes 文件夹并覆盖同名文件。无需删除文件或修改存档。安装完成后，确认 mods/TK_ThreeHouseEchoes/README.md 中写有 v3.0.3，且 mods/TK_ThreeHouseEchoes/exefs 下有 story_cuts.tsv。\n确认合集各模组已启用。从 v3.0.2 升至 v3.0.3，解压覆盖后无需重新运行 Set up。首次安装或本次升级包含 v3.0.1 或 v3.0.2 补丁时，请在启动器重新运行 Set up，等待完成后再点 Play。若启动器提示需要构建，请按提示执行 Set up。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n五个 ZIP 共用同一夸克链接。首次安装或版本不明时，请按顺序安装 v3.0.0 全量包 → v3.0.0-to-v3.0.1 → v3.0.1-to-v3.0.2 → v3.0.2-to-v3.0.3 → v3.0.3-to-v3.0.4。已装 v3.0.x 的玩家从当前版本接着装，不能跳过中间补丁。最后一个补丁只能覆盖 v3.0.3，不能单独安装。\n完全退出游戏和 Viewer。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.3-to-v3.0.4.zip'。校验其他包时换成对应文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0 至 v3.0.3 请跳到可选清理这一步）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n可选清理。旧版在 mods/TK_Three_House_Character/resources/ 下留有 11 张橙色图标，保留也能正常游戏，仅多占 33 KiB。如需清理，请在解压最后一个补丁前，仅删除 v3.0.4 更新说明中列出的 11 个旧文件。不要删除整个 resources 目录或新位置的同名文件。\n安装差分补丁。将缺少的补丁按顺序逐个解压到游戏的 mods 目录，合并同名文件夹并覆盖同名文件。前三个补丁更新 TK_ThreeHouseEchoes，最后一个补丁同时更新 TK_Three_House_Character 和 TK_ThreeHouseEchoes，两个文件夹都要覆盖。\n安装后，确认 mods/TK_ThreeHouseEchoes/README.md 中写有 v3.0.4，主线 exefs 目录下有 story_cuts.tsv，11 张新图标位于 mods/TK_Three_House_Character/romfs/GameData/Classes/resources/。\n确认合集各模组已启用。已在 v3.0.3 完成 Set up 的玩家覆盖后直接启动游戏，无需重新运行 Set up。从更早版本升级时，请按顺序覆盖完所有缺少的补丁，再按原版本说明操作。首次安装或本次升级包含 v3.0.1 或 v3.0.2 补丁时，请在所有补丁装完后运行一次 Set up，等待完成再点 Play。若同时更改其他构建项或启动器提示需要构建，请按提示操作。\n使用旧存档时，请读档进入主城，等已入队角色自动补齐血印后保存一次。无需重新招募或编辑存档。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
       "releases": [
+        {
+          "version": "v3.0.4",
+          "date": "2026-12-16",
+          "patch_from": "v3.0.3",
+          "install_hint": "已在 v3.0.3 完成 Set up 的玩家只需将最后一个补丁解压到游戏的 mods 目录，同时覆盖角色包和主线，无需重新运行 Set up。更早版本请按顺序补齐。首次安装或本次需安装 v3.0.1 或 v3.0.2 补丁时，全部装完后再运行一次 Set up。",
+          "notes": "1. 修复角色包中库罗德、艾黛尔贾特等 13 名角色因技能互斥组设置而丢失血印的问题。新招募的 30 名带印角色共可获得 32 枚血印，其中艾黛尔贾特和莉丝缇亚各有两枚。\n2. 旧存档进入主城后自动补齐已入队角色缺失的血印。在游戏中保存一次后，补回的血印会永久保留。\n3. 修复 11 件英雄遗产的武器图标，恢复橙色图标，不再显示为紫色。\n4. 为主线临时参战的 72 名客将补齐个人技，并为其中 30 人补齐共 32 枚血印。已入队的同名角色仍沿用自身装备和技能。",
+          "download": "https://pan.quark.cn/s/8b1779b7b218?pwd=3NRW",
+          "archive": {
+            "filename": "风花雪月合集mod-差分补丁-v3.0.3-to-v3.0.4.zip",
+            "bytes": 4073773,
+            "sha256": "b5841f931fa108fbbdf34d6689923212ca4bd0a0b595e3c1221871b4cee3de38"
+          }
+        },
         {
           "version": "v3.0.3",
           "date": "2026-12-15",
