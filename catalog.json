@@ -218,19 +218,32 @@
     {
       "slug": "firesword",
       "author": "Touma丶Kazusa丶",
-      "title": "烈火之剑合集",
-      "category": "角色扩展",
-      "description": "琳、艾利乌德、海克托尔等 23 名《火焰纹章：烈火之剑》角色登场。与据点上参道平台的琳交谈，即可打开独立招募板。琳入队后，仍可找她招募其他伙伴。全员以 1 级贵族加入，每人九项基础成长率合计 390%。",
+      "title": "万缕千丝扩展包第四弹",
+      "subtitle": "烈火之剑（琳线完全重制）",
+      "category": "角色、地图与战役",
+      "description": "从萨卡草原的独立毡房出发，陪琳走到基亚兰丘城。序章至第 10 章含第 7 章外传，12 战全部重制为 3D 地图，主线剧情全程采用 3D 演出。到主城上层红毯旁找琳，选择「开启主线」→「琳篇」即可出发。",
       "cover": "firesword.webp",
       "highlights": [
-        "23 名可招募角色",
-        "23 项个人特技",
-        "原生动态眼与 2D 动态立绘",
-        "5 套头像",
-        "全中文据点对白与后日谈"
+        "29 名可招募角色",
+        "琳线全员 34 人",
+        "46 名 3D 角色与五元音口型",
+        "12 战 3D 重制地图",
+        "全主线 3D 演出与 2,849 句日配",
+        "现代管弦重编配乐与高清 CG"
       ],
-      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。安装前建议将未使用本包的存档另存到独立槽位，保留这份备份。\n使用本包和 PersonSerialPlus 保存过的存档，请始终启用配套插件，切勿卸载插件后回存。如需卸载，请切回安装前的备份槽或开新档。\n旧档跨版本读写尚未完整验证。本版 PSP1 指纹为 7608c535ef7ee3e0。其他指纹的扩展存档请沿用原角色包、插件和编号映射，切勿覆盖或拼接不同的 serials.tsv。\n完全退出游戏和 Viewer。夸克文件夹内有全量包和差分补丁。请核对下载区的文件大小和 SHA-256，早期同名的 v1.0.0 全量包不适用。\n已安装 2026 年 12 月 15 日的 v1.0.0 全量包并完成 Set up 的玩家，直接跳到下方覆盖补丁的步骤。\n首次安装、原包校验值不符或版本不明时，请先安装上述 v1.0.0 全量包。如有旧版，先将旧版同名目录移出 mods。把全量包中的 TK_Firesword_Character、FEFW_RuntimePatcher 和 PersonSerialPlus 三个目录直接解压到游戏的 mods 目录，共用运行时只保留一份。确认三个 Mod 均已启用，在启动器中运行一次 Set up。\n覆盖补丁时，将 v1.0.0-to-v1.0.1 差分补丁直接解压到游戏的 mods 目录，合并 TK_Firesword_Character 文件夹并覆盖两个同名文件，避免多套一层目录。覆盖后无需重新运行 Set up，点击 Play 即可。",
+      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。首次安装和从 23 人版升级都只需 v2.0.0 全量包，请勿再打旧补丁。安装后必须重新执行 Set up。\n升级前先核对并保留一份可回退的旧档。主城保存可能直接写入 Auto，请勿让自动存档成为旧版进度的唯一副本。兼容版 PersonSerialPlus 可读取原 23 人包的 PSP1 扩展档（7608c535ef7ee3e0）。其他扩展指纹或自定义映射请沿用原包和插件，切勿拼接或覆盖 serials.tsv。\n退出游戏和 Viewer。v1.0.0、v1.0.1 用户先删除 mods 下的旧 TK_Firesword_Character 和配套的 PersonSerialPlus。装过体验版的玩家还需清掉旧 TK_Firesword_map 与 TK_FireswordEchoes。请勿删除存档目录。\n核对下方文件大小和 SHA-256。将 ZIP 内 TK_Firesword_Character、TK_Firesword_map、TK_FireswordEchoes、PersonSerialPlus、FEFW_RuntimePatcher 五个文件夹直接解压到游戏的 mods 目录，合并并覆盖同名文件，避免多套一层。与《风花雪月合集》v3.1.0 共存时先装风花雪月，再装本包，共用一份 FEFW_RuntimePatcher 0.3.4。\n启用全部五项，在启动器重新执行 Set up 以加载新增的战役挂接点，完成后再点 Play。要启用完整演出效果，可在 Set up 后双击 mods/TK_FireswordEchoes/theatre/play.cmd 启动。\n兼容版 PersonSerialPlus.dll 必须与随包 256–267 的 12 行 serials.tsv 配套使用。旧编号 256–261 保持不变。回存会采用新指纹 6a7990100e52de0e，切勿降级或停用插件后回存。遇到 PSP1 不兼容、CRC 错误、插件注册失败或 Reliance safety STOP，请退出游戏，不要保存。",
       "releases": [
+        {
+          "version": "v2.0.0",
+          "date": "2026-12-19",
+          "notes": "在原 23 人包基础上新增肯特、塞因、威尔、多尔卡斯、尼尔斯、瓦雷斯 6 名可招募人物，共 29 人。与据点上参道平台的琳交谈即可打开招募板，琳入队后仍可继续招募。\n琳线全员 34 人，其中 11 人已收录于原版。合集共 46 名 3D 角色，全员在最高精度下采用 43 根面骨，支持五元音真张口。\n新增琳线全 12 战 3D 重制地图、全主线 3D 剧情演出与 2,849 句日配，配以现代管弦重编配乐和高清 CG。",
+          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "archive": {
+            "filename": "烈火之剑合集mod-解压放到mods下面-v2.0.0.zip",
+            "bytes": 1738054067,
+            "sha256": "af9df4663048f76fe135e626e5b463ae1a08070e6276aaa82703ffbc41bd35cb"
+          }
+        },
         {
           "version": "v1.0.1",
           "date": "2026-12-17",
