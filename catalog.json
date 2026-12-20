@@ -1,4 +1,14 @@
 {
+  "base_game": {
+    "version": "v1.1.1",
+    "download": "https://pan.quark.cn/s/9728591ed68e?pwd=7f7j",
+    "archive": {
+      "filename": "火焰纹章-万缕千丝-PC纯净本体-v1.1.1-recomp-0.6.1.zip",
+      "bytes": 29574598278,
+      "sha256": "789f72ad264169c6fe203376fc495803f20bd95b1bc6be11e8e1281a1aa8a9c7"
+    },
+    "translator_version": "0.6.1"
+  },
   "authors": [
     {
       "name": "Touma丶Kazusa丶",
@@ -20,43 +30,46 @@
         "26 个职业",
         "12 个神将"
       ],
-      "download_title": "下载 v1.1.2 → v1.1.3 差分补丁",
-      "guide": "补丁仅适用于第一弹 v1.1.2 常规版（26 个职业，含上下马等共 42 条职业记录），不能单独安装。58 条记录的兼容版和自改版请勿直接覆盖。\n完全退出游戏和 Viewer。夸克「万缕千丝模组包」目录内有全量包和差分补丁。已安装 v1.1.2 常规版的玩家只需下载补丁。\n首次安装或使用更早版本的玩家，请先将 v1.1.2 全量包「职业合集mod-解压放到mods下面-06122026-1727.zip」解压到游戏的 mods 目录，再覆盖本补丁。\n核对下载区的 SHA-256 后，将「职业合集mod-差分补丁-v1.1.2-to-v1.1.3.zip」（约 93.0 KiB）解压到游戏的 mods 目录，合并 TK_Career_Pack 文件夹并覆盖两个同名文件。无需删除旧文件，请勿多套一层目录。\n已在 v1.1.2 完成 Set up 的玩家无需重新运行 Set up。首次安装请在覆盖补丁后运行一次 Set up。若同时更改其他构建项或启动器提示需要构建，请按提示操作。\n重启游戏后读取旧存档，修复会自动生效，无需重新精通或修改存档。",
+      "download_title": "下载职业包与差分补丁",
+      "guide": "补丁仅适用于第一弹 v1.1.2 常规版（26 个职业，含上下马等共 42 条职业记录），不能单独安装。58 条记录的兼容版和自改版请勿直接覆盖。\n完全退出游戏和 Viewer。夸克「01_扩展包_职业包」目录内有全量包和差分补丁。已安装 v1.1.2 常规版的玩家只需下载补丁。\n首次安装或使用更早版本的玩家，请先将 v1.1.2 全量包「职业合集mod-解压放到mods下面-06122026-1727.zip」解压到游戏的 mods 目录，再覆盖本补丁。\n核对差分补丁的 SHA-256 后，将「职业合集mod-差分补丁-v1.1.2-to-v1.1.3.zip」（约 93.0 KiB）解压到游戏的 mods 目录，合并 TK_Career_Pack 文件夹并覆盖两个同名文件。无需删除旧文件，请勿多套一层目录。\n已在 v1.1.2 完成 Set up 的玩家无需重新运行 Set up。首次安装请在覆盖补丁后运行一次 Set up。若同时更改其他构建项或启动器提示需要构建，请按提示操作。\n重启游戏后读取旧存档，修复会自动生效，无需重新精通或修改存档。",
       "releases": [
         {
           "version": "v1.1.3",
           "date": "2026-12-17",
           "notes": "1. 修复巡礼骑士精通特技「侍奉的喜悦」在普通攻击或反击结束后误触发 50% 自疗的问题。恢复原版触发条件，仅在使用「圣疗」等回复魔法治疗我方单位时，施法者才回复自身最大 HP 的 50%，最多回到满血。\n2. 同步修正简体中文、繁体中文、日文、英文等 12 种语言的技能说明。职业、技能及精通奖励的编号和顺序不变。",
-          "download": "https://pan.quark.cn/s/c70101331c5f?pwd=fnZ2",
+          "download": "https://pan.quark.cn/s/a99c3e473aab?pwd=5u6y",
           "archive": {
             "filename": "职业合集mod-差分补丁-v1.1.2-to-v1.1.3.zip",
             "bytes": 95236,
             "sha256": "7ecc99b154967416e02aee457380796aef9de41b269976abe57bbf3cc9869b9c"
-          }
+          },
+          "patch_from": "v1.1.2",
+          "install_hint": "已装 v1.1.2 常规版只需覆盖差分补丁，无需重跑 Set up。首次安装请先解压 v1.1.2 全量包，再覆盖补丁，最后运行一次 Set up。"
         },
         {
           "version": "v1.1.2",
           "date": "2026-12-06",
           "notes": "1. 修复部分新增职业精通后未正常习得/补发精通特技的问题（新增原生运行时精通奖励补发钩子，升级后请在启动器运行一次 Set up）。\n2. 修复骑乘职业在据点、大地图及非战斗对话场景下的外观显示问题，据点与大地图改用步行装扮。\n3. 配套运行时升级至 FEFW_RuntimePatcher v0.3.3（改用纯 x86-64 baseline 编译，移除 AVX-512 / AVX2 等扩展指令集依赖，修复不支持 AVX-512 的电脑启动闪退或不兼容问题）。",
-          "download": "https://pan.quark.cn/s/c70101331c5f?pwd=fnZ2"
+          "download": "https://pan.quark.cn/s/a99c3e473aab?pwd=5u6y",
+          "legacy_filename": "职业合集mod-解压放到mods下面-06122026-1727.zip"
         },
         {
           "version": "v1.1.1",
           "date": "2026-12-03",
           "notes": "1. 修复了战车兵升阶后成长率反而下降的问题。\n2. 修复了某些职业在城内显示不正常的问题。\n3. 修复了苍翼射手等部分职业转职前置条件异常、转职率一直为 0% 的问题。",
-          "download": "https://pan.quark.cn/s/c70101331c5f?pwd=fnZ2"
+          "download": "https://pan.quark.cn/s/a99c3e473aab?pwd=5u6y"
         },
         {
           "version": "v1.1.0",
           "date": "2026-12-01",
           "notes": "1. 修复了职业头像问题。\n2. 修复了战车在城内行走的问题。",
-          "download": "https://pan.quark.cn/s/523642987ece?pwd=8Q82"
+          "download": "https://pan.quark.cn/s/a99c3e473aab?pwd=5u6y"
         },
         {
           "version": "v1.0.0",
           "date": "2026-12-01",
           "notes": "站内首发。收录 199 个模型、26 个职业和 12 个神将。具体安装步骤见 B 站演示。",
-          "download": "https://pan.quark.cn/s/523642987ece?pwd=8Q82"
+          "download": "https://pan.quark.cn/s/a99c3e473aab?pwd=5u6y"
         }
       ]
     },
@@ -65,8 +78,8 @@
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月合集",
-      "category": "全量包与差分补丁",
-      "description": "v3.0.4 修复了库罗德、艾黛尔贾特等 13 名角色丢失血印的问题。读旧档进入主城后，已入队角色缺失的血印会自动补齐。请在主城保存一次，重启读档后即可保留。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
+      "category": "全量包 · 8.31 GiB",
+      "description": "v3.1.0 全量包从 14.32 GiB 无损缩减至 8.31 GiB。第三部（第三章）「救世篇」已恢复风花雪月角色的召回入口，也修复了战中 HP 归零写回队伍后，队员在下一战消失或无法出击的问题。在《异史织录 I · 风花雪月》中，前往加尔格·玛库选择执教的学级，带领学生走过学园篇的 13 战。五年后，与他们在红花、苍月、翠风或银雪之章迎来各自的结局。",
       "cover": "three-house-echoes.webp",
       "video": "https://www.bilibili.com/video/BV1JL1azHEqe/",
       "video_label": "B 站角色与战场演示",
@@ -77,8 +90,20 @@
         "69 个 2K 剧情舞台",
         "简中对白与日语原声"
       ],
-      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。Switch 模拟器无法加载所需的原生 DLL。\n五个 ZIP 共用同一夸克链接。首次安装或版本不明时，请按顺序安装 v3.0.0 全量包 → v3.0.0-to-v3.0.1 → v3.0.1-to-v3.0.2 → v3.0.2-to-v3.0.3 → v3.0.3-to-v3.0.4。已装 v3.0.x 的玩家从当前版本接着装，不能跳过中间补丁。最后一个补丁只能覆盖 v3.0.3，不能单独安装。\n完全退出游戏和 Viewer。在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-差分补丁-v3.0.3-to-v3.0.4.zip'。校验其他包时换成对应文件名。逐一核对下载区的 SHA-256，若不一致请重新下载。\n安装全量包（已装 v3.0.0 至 v3.0.3 请跳到可选清理这一步）。从 v2.x 或旧时间戳包升级，请先将旧版同名目录移出 mods，全新安装。请使用支持大文件的磁盘和 ZIP64 解压工具，解压后约占 14.56 GiB。\n把包内四个文件夹一起解压到游戏的 mods 下。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 直接并列在 mods 里，避免多套一层文件夹。\n运行时只保留一份。确认 FEFW_RuntimePatcher/exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全，另三个目录各有 manifest.json。\n可选清理。旧版在 mods/TK_Three_House_Character/resources/ 下留有 11 张橙色图标，保留也能正常游戏，仅多占 33 KiB。如需清理，请在解压最后一个补丁前，仅删除 v3.0.4 更新说明中列出的 11 个旧文件。不要删除整个 resources 目录或新位置的同名文件。\n安装差分补丁。将缺少的补丁按顺序逐个解压到游戏的 mods 目录，合并同名文件夹并覆盖同名文件。前三个补丁更新 TK_ThreeHouseEchoes，最后一个补丁同时更新 TK_Three_House_Character 和 TK_ThreeHouseEchoes，两个文件夹都要覆盖。\n安装后，确认 mods/TK_ThreeHouseEchoes/README.md 中写有 v3.0.4，主线 exefs 目录下有 story_cuts.tsv，11 张新图标位于 mods/TK_Three_House_Character/romfs/GameData/Classes/resources/。\n确认合集各模组已启用。已在 v3.0.3 完成 Set up 的玩家覆盖后直接启动游戏，无需重新运行 Set up。从更早版本升级时，请按顺序覆盖完所有缺少的补丁，再按原版本说明操作。首次安装或本次升级包含 v3.0.1 或 v3.0.2 补丁时，请在所有补丁装完后运行一次 Set up，等待完成再点 Play。若同时更改其他构建项或启动器提示需要构建，请按提示操作。\n使用旧存档时，请读档进入主城，等已入队角色自动补齐血印后保存一次。无需重新招募或编辑存档。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n若与贝雷丝交谈打不开招募名单，请重跑 Set up。若仍打不开，请在游戏根目录的 nxrt.log 中搜索 fe3h_recruit_board 或 Run launcher Set up for this mod. 提示。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。首次安装和旧版升级都只需 v3.1.0 全量包，已包含 v3.0.1 至 v3.0.4 的全部更新。请勿再覆盖旧补丁。\n在下载目录打开 PowerShell，运行 Get-FileHash -Algorithm SHA256 -LiteralPath '风花雪月合集mod-解压放到mods下面-v3.1.0.zip'，核对下载区的 SHA-256。请使用支持 ZIP64 的解压工具，解压后约占 8.49 GiB。\n完全退出游戏和 Viewer。旧版升级请先删除 mods 下的 TK_Three_House_Character 和 TK_Three_house_map 两个旧文件夹。保留存档目录及其中的 TK_ThreeHouseEchoes/expeditions.db，已有存档可直接使用。\n将包内四个文件夹直接解压到游戏的 mods 目录，合并并覆盖同名文件。确认 FEFW_RuntimePatcher、TK_Three_House_Character、TK_Three_house_map 和 TK_ThreeHouseEchoes 并列在 mods 下，后三个目录各有 manifest.json。\n共用的 FEFW_RuntimePatcher 只保留一份，已有更高版本时请勿降级。确认 exefs 下的 fefw_runtime_patcher.dll、reliance_unsigned.pchtxt 和 reliance_unsigned.sites 齐全。\n启用合集各模组。首次安装请在启动器运行一次 Set up，完成后再点 Play。已完成 Set up 的玩家本次升级无需重跑 Set up。\n使用旧存档时，请读档进入主城，等已入队角色自动补齐血印后保存一次。无需重新招募或编辑存档。若已卡在旧版战斗中，请从战前进度重新进入关卡。\n在主城上参道找贝雷丝招募角色，找蕾雅进入独立战场。与蕾雅旁的涅梅西斯交谈，选「开启主线」，确定老师性别后进入序章。\n在大地图按 ＋，选「远征设置 → 返回主城」，回城后照常保存。再找涅梅西斯选「继续征程」即可续玩。迁移存档时请一并保留存档目录中的 TK_ThreeHouseEchoes/expeditions.db。\n第三部「救世篇」回到主城上参道，找贝雷丝选择「可召回」。符合条件的旧队员会保留原有练度，阵亡角色无法召回。双击角色目录内的 TTS 开关.cmd 可关闭合成对白。",
       "releases": [
+        {
+          "version": "v3.1.0",
+          "date": "2026-12-21",
+          "notes": "1. 全量包无损瘦身，从 14.32 GiB 减至 8.31 GiB。保留 72 名可招募角色、27 张独立战场和四线主线战役，已整合 v3.0.1 至 v3.0.4 的全部修复。\n2. 修复第三部（第三章）「救世篇」风花雪月人物回归入口缺失的问题。在主城上参道找贝雷丝选择「可召回」，可保留旧队员的练度。\n3. 修复战中零血回写导致队员在下一战隐身或禁选的问题。休闲模式和允许战后恢复的演习中，出击时存活的队员在胜利、战败或战术撤退后恢复出击前的 HP，最高不超过战后体力上限。经典模式的永久阵亡规则不变。修复从更新后的战斗生效，旧档中已阵亡或归零的队员不会复活。",
+          "install_hint": "请先退出游戏和 Viewer，只删除 mods 下的 TK_Three_House_Character 和 TK_Three_house_map 两个旧文件夹，再将 v3.1.0 全量包解压到 mods。已有存档完全保留，无需重跑 Set up。",
+          "download": "https://pan.quark.cn/s/2ec53452225f?pwd=ZiaK",
+          "archive": {
+            "filename": "风花雪月合集mod-解压放到mods下面-v3.1.0.zip",
+            "bytes": 8922114479,
+            "sha256": "a77e93cb0e5552c3de9ccf5b6fb3a6d2df149ceab36bfeac4af390987715c027"
+          }
+        },
         {
           "version": "v3.0.4",
           "date": "2026-12-16",
@@ -144,31 +169,31 @@
           "version": "v2.0.2",
           "date": "2026-12-09",
           "notes": "1. 修复《风花雪月》战场地图中黑鹫路线可控临时客串艾黛尔贾特无法触发「霸骸」变身指令的问题（现可正常切换霸骸形态、使用单体普攻并恢复人形，其余路线敌方首领与 AI 援军保持原逻辑不变）。\n2. ExeFS 钩点（`.sites` / `.ips`）与 v2.0.0 / v2.0.1 一致，配套运行时继续内置 FEFW_RuntimePatcher v0.3.3 baseline 版。覆盖升级后，请在启动器中重新运行一次 Set up。",
-          "download": "https://pan.quark.cn/s/66e21001c8cd?pwd=yE7c"
+          "download": "https://pan.quark.cn/s/2ec53452225f?pwd=ZiaK"
         },
         {
           "version": "v2.0.1",
           "date": "2026-12-08",
           "notes": "1. 修复帝弥托利装备英雄遗产「阿莱德巴尔」（含 +1～+3 锻造档）时专属战技「无惨」无法使用的问题。\n2. 修复角色战场变身后单体普通攻击显示不出来、只能使用战技的问题（涵盖蕾雅纯白无瑕者三阶段、阿尔法卢特赤兽、迈克朗黑兽、杜笃岩魔兽、奥克斯男爵怆魔兽及霸骸艾黛尔贾特，原版敌方怪物与觉醒涅槃那不受影响）。\n3. 修复艾黛尔贾特使用英雄遗产「艾姆鲁」（含 +1～+3 锻造档）普攻或发动「狂岚」时异常叠加圣焰条并扣血的问题。\n4. 本次为纯数据修复（未改动 ExeFS 代码补丁，配套运行时继续内置 FEFW_RuntimePatcher v0.3.3 baseline 版）。覆盖升级后，请在启动器中重新运行一次 Set up。",
-          "download": "https://pan.quark.cn/s/66e21001c8cd?pwd=yE7c"
+          "download": "https://pan.quark.cn/s/2ec53452225f?pwd=ZiaK"
         },
         {
           "version": "v2.0.0",
           "date": "2026-12-06",
           "notes": "【重磅大更新】\n1. 可招募角色由 26 名扩充至 72 名，涵盖三学级、灰狼学级、骑士团与教会及三批剧情扩充角色（含贝雷特、死神骑士、塔烈斯、涅梅希斯、门卫、阿比斯守卫等），上参道改由常驻贝雷丝提供 72 人滚动招募名册，兼容旧存档与第三部救世篇招募。\n2. 表情与配音全面扩充：收录 1,030 组 4K 动态表情（含 31 套可切换造型）、4,608 句日语对白，并接入 69 名角色的《风花雪月》战场日语原声（选中、挥击、暴击、胜利），附带 TTS 开关.cmd 支持随时开关合成对白。\n3. 新增 31 人整备外观切换（五年前学院期 / 五年后战争期，以及贝雷特、贝雷丝的导师/觉醒造型），同步切换模型、对话立绘、整备小头像与战场头标并随存档保留。\n4. 新增战场变身系统：支持 8 名角色在战场行动菜单切换 10 种临时形态（黑兽、岩魔兽、怆魔兽、霸骸艾黛尔贾特、纯白无瑕者三阶段、赤兽及觉醒涅槃那）并可恢复人形，另收录十杰战场外观与魔兽关卡模型。\n5. 同包附带 27 张《风花雪月》经典战场地图（与上城区蕾雅交谈打开战场告示板，含古隆达兹三学级演习、密尔丁大桥、阿利尔炼狱之谷、迪亚朵拉水都、香巴拉、芙朵拉解放战、菲尔帝亚之战等），敌军按队伍均级动态匹配等级与升阶。\n\n【近期修复与优化】\n6. 修复多套角色衣装接缝与手部手指握持动作偏移问题。\n7. 修复部分角色战场头标取景偏移（含洛廉兹、塔烈斯等）与学院期头像/立绘居中构图问题。\n8. 修复角色包与地图包语音注册器加载顺序兼容问题，两包可任意顺序加载并自动合并日语语音索引。\n9. 统一 72 名角色各部首次招募等级为 1 级（招募预览同步按 1 级显示），补齐旧存档新增角色招募变量并防止重复招募。\n10. 配套运行时升级至 FEFW_RuntimePatcher v0.3.3（改用纯 x86-64 baseline 编译，移除 AVX-512 / AVX2 等扩展指令集依赖，修复不支持 AVX-512 的电脑启动闪退或不兼容问题）。",
-          "download": "https://pan.quark.cn/s/66e21001c8cd?pwd=yE7c"
+          "download": "https://pan.quark.cn/s/2ec53452225f?pwd=ZiaK"
         },
         {
           "version": "v1.1.0",
           "date": "2026-12-01",
           "notes": "1. 修复了特技图标和纹章图标问题。\n2. 修复了部分习得表缺失的问题。\n3. 修复了遗产武器过弱且无法强化的问题。",
-          "download": "https://pan.quark.cn/s/a620dc1cdafe?pwd=YvtX"
+          "download": "https://pan.quark.cn/s/2ec53452225f?pwd=ZiaK"
         },
         {
           "version": "v1.0.0",
           "date": "2026-12-01",
           "notes": "站内首发。收录 26 名高清重置角色、260 组表情动画、1,664 句日语配音、11 件遗产武器及对应战技。",
-          "download": "https://pan.quark.cn/s/87b09c7e7271?pwd=hht6"
+          "download": "https://pan.quark.cn/s/2ec53452225f?pwd=ZiaK"
         }
       ]
     },
@@ -193,25 +218,25 @@
           "version": "v1.0.3",
           "date": "2026-12-12",
           "notes": "1. 修复 87 名 Engage 角色的个人特技分类。原位修正 34 项被动特技的类型，将 5 项架势特技的被动效果与架势动作分开，并修正女琉尔个人特技的 Partner 顺位。\n2. 配套升级至 FEFW_RuntimePatcher v0.3.4。修复合并后的 Reliance.bin 超过 256 行时，战后支援结算因配对索引有符号越界而闪退的问题。安全上限提高至 362 行，新增版本与容量检查，兼容旧存档。\n\nEngage角色包mod-解压放到mods下面-12122026-1701.zip（1,021,685,458 字节）\nSHA-256 40E5263BDF7FAC370270A5F7A22BA1082E40383554B6E6CFCEB566195ACA9009",
-          "download": "https://pan.quark.cn/s/1641083c1ed7?pwd=5Tq9"
+          "download": "https://pan.quark.cn/s/e66309c6840d?pwd=x5gu"
         },
         {
           "version": "v1.0.2",
           "date": "2026-12-12",
           "notes": "1. 全面优化全员 87 名《火焰纹章 Engage》角色衣装材质表现：按布料、皮革与金属铠甲分区标定粗糙度与反射，彻底消除旧版披风与服饰大面积“湿塑料/漆皮反光”及浅色衣裙发灰发亮问题，同时保留暗红、深蓝披风浓郁色泽与铠甲金饰光泽。\n2. 修复女琉尔常服法线通道错位问题，恢复雪白圣衣、宝石蓝裙装与立体金纹质感。",
-          "download": "https://pan.quark.cn/s/1641083c1ed7?pwd=5Tq9"
+          "download": "https://pan.quark.cn/s/e66309c6840d?pwd=x5gu"
         },
         {
           "version": "v1.0.1",
           "date": "2026-12-11",
           "notes": "1. 重构全员 87 名《火焰纹章 Engage》角色（46 男 / 41 女）的 3D 骨架与体型适配，按性别与体格逐一匹配 29 组同性对应骨架，并修正转职换装外观路由，使常服、各职业装与骑乘姿态比例更自然。\n2. 重建达顿面部与眼部 3D 模型，修复旧版脸部下方网格破损问题。",
-          "download": "https://pan.quark.cn/s/1641083c1ed7?pwd=5Tq9"
+          "download": "https://pan.quark.cn/s/e66309c6840d?pwd=x5gu"
         },
         {
           "version": "v1.0.0",
           "date": "2026-12-11",
           "notes": "1. 收录 87 名《火焰纹章 Engage》可招募角色，含 23 位历代纹章士。全员以 1 级贵族起步，采用 390% 成长养成体系，配备 87 项独立生效的个人特技与专属图标。\n2. 全员配备 10 组动态表情动画，接入 2,477 条日语原声与 5,568 句据点、设施及招募日语对白。附带 TTS 开关.cmd，可随时开关合成语音。\n3. 收录 39 件专属毕业手持武器，初次招募时由角色自带，含对应战技及第三部起的 +1、+2、+3 三段锻造强化链。\n4. 配套 FEFW_RuntimePatcher v0.3.3 x86-64 baseline 便携运行时，零 AVX2 和 AVX-512 依赖。",
-          "download": "https://pan.quark.cn/s/1641083c1ed7?pwd=5Tq9"
+          "download": "https://pan.quark.cn/s/e66309c6840d?pwd=x5gu"
         }
       ]
     },
@@ -239,7 +264,7 @@
           "patch_from": "v2.0.0",
           "install_hint": "已装 v2.0.0 的玩家请退出游戏和 Viewer，将 v2.0.1 差分热修补丁直接解压覆盖至 mods 目录即可，无需重跑 Set up，存档完全兼容。首次安装请先下载下方的 v2.0.0 全量整合包，安装并运行 Set up，再覆盖本差分补丁。",
           "notes": "行军地图按 ＋ 选择「章节跳转」，从战前剧情或战前整备开始并获胜后，读完战后剧情即可沿路前往下一章。第 1 章胜利后可直接进入第 2 章《精灵之剑》。跳打第 5 章胜利可前往第 6 章，第 10 章胜利后进入琳篇结局。\n跳过的前置章节按主线进度记为完成，画廊与成就随进度开放。回打旧章不会覆盖更高进度，单独观看战后剧情不会推进。正常主线与战后恢复规则不变。",
-          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "download": "https://pan.quark.cn/s/73317d8a3601?pwd=ZESL",
           "archive": {
             "filename": "烈火之剑合集mod-差分补丁-v2.0.0-to-v2.0.1.zip",
             "bytes": 518247,
@@ -250,7 +275,7 @@
           "version": "v2.0.0",
           "date": "2026-12-19",
           "notes": "在原 23 人包基础上新增肯特、塞因、威尔、多尔卡斯、尼尔斯、瓦雷斯 6 名可招募人物，共 29 人。与据点上参道平台的琳交谈即可打开招募板，琳入队后仍可继续招募。\n琳线全员 34 人，其中 11 人已收录于原版。合集共 46 名 3D 角色，全员在最高精度下采用 43 根面骨，支持五元音真张口。\n新增琳线全 12 战 3D 重制地图、全主线 3D 剧情演出与 2,849 句日配，配以现代管弦重编配乐和高清 CG。",
-          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "download": "https://pan.quark.cn/s/73317d8a3601?pwd=ZESL",
           "archive": {
             "filename": "烈火之剑合集mod-解压放到mods下面-v2.0.0.zip",
             "bytes": 1738054067,
@@ -263,7 +288,7 @@
           "patch_from": "v1.0.0",
           "install_hint": "补丁不能单独安装。已安装 2026 年 12 月 15 日的 v1.0.0 全量包并完成 Set up 的玩家，退出游戏和 Viewer 后，只需将补丁解压到游戏的 mods 目录并覆盖同名文件，无需重新运行 Set up。首次安装或版本不明时，请先安装下方的 v1.0.0 全量包并完成 Set up，再覆盖补丁。",
           "notes": "修复琳（Lyn）的 3D 模型眼睛高光不足、显得暗淡的问题。调整高光位置和亮度，提亮青绿色虹膜，保留原有的眨眼、表情和肤色。仅替换琳的 HD_FL7 头模与材质，不改动 .sites 文件。",
-          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "download": "https://pan.quark.cn/s/73317d8a3601?pwd=ZESL",
           "archive": {
             "filename": "烈火之剑合集mod-差分补丁-v1.0.0-to-v1.0.1.zip",
             "bytes": 911613,
@@ -274,7 +299,7 @@
           "version": "v1.0.0",
           "date": "2026-12-15",
           "notes": "本次更新沿用 v1.0.0，请核对下载区的 SHA-256 区分新旧包。修复了琳脸部发红、海克托尔右脸颊暗块以及角色眼周的暗框和竖线，并调整了 11 名角色的眨眼幅度。\n1. TK_Firesword_Character 收录 23 名 3D 角色，全员配备原生动态眼、2D 动态立绘和 5 套头像。重做塞拉的头模、双马尾、衣身和五档眨眼。\n2. 随包提供 FEFW_RuntimePatcher 0.3.4（x86-64 baseline）。首次启动会生成缓存。在 20 个 Mod 的测试环境中，缓存命中后，冷启动至出画的中位耗时从 46.064 秒降至 20.013 秒，缩短约 56.6%。实际耗时因配置和模组组合而异。\n3. 随包提供 PersonSerialPlus 0.1 试验版（x86-64 baseline），突破 255 号上限。编号 256–261 的六名角色各自保存独立状态，与风花雪月合集和 Engage 篇全套混装时编号互不冲突。",
-          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "download": "https://pan.quark.cn/s/73317d8a3601?pwd=ZESL",
           "archive": {
             "filename": "烈火之剑合集mod-解压放到mods下面-v1.0.0.zip",
             "bytes": 321614563,
@@ -303,7 +328,7 @@
           "version": "v1.0.0",
           "date": "2026-12-01",
           "notes": "站内首发。通过独立测试地图和选择面板快速验证角色、职业、武器、动作和战技。",
-          "download": "https://pan.quark.cn/s/88ca7435f298?pwd=DpvU"
+          "download": "https://pan.quark.cn/s/52b0dc4ff435?pwd=phXL"
         }
       ]
     },
@@ -332,7 +357,7 @@
           "version": "v1.0.0",
           "date": "2026-12-13",
           "notes": "支持 1080p、1440p 和 2160p 截图。用 --mod 动态挂载数据驱动的角色 Mod，切换镜头和动作后，可用 compare 在同一镜头下批量对比 2–12 位角色。修改 Mod 后用 reload 热重载，保留当前角色、镜头和动作。",
-          "download": "https://pan.quark.cn/s/08f74b65bce1?pwd=8xxD",
+          "download": "https://pan.quark.cn/s/c3af110d1f69?pwd=HJha",
           "archive": {
             "filename": "TK_ModelViewer-CLI-独立绿色版-v1.0.0.zip",
             "bytes": 1221362,
@@ -355,9 +380,10 @@
         "编辑章节与队伍",
         "备份与切换存档"
       ],
-      "guide": "完整解压 Windows x64 便携包后，双击「启动.cmd」，选择含 fefw.ini 的 PC 游戏目录。写回存档或切换主存档前，请先关闭游戏。",
-      "download": "https://pan.quark.cn/s/b7f4094bb6fe?pwd=Aiia",
-      "source": "https://github.com/kazusa000/fefw-save-maker"
+      "guide": "完整解压 Windows x64 便携包 SaveMaker-win-x64-0.1.12.zip后，双击「启动.cmd」，选择含 fefw.ini 的 PC 游戏目录。写回存档或切换主存档前，请先关闭游戏。",
+      "download": "https://pan.quark.cn/s/8ec9250b61b7?pwd=czdM",
+      "source": "https://github.com/kazusa000/fefw-save-maker",
+      "subtitle": "0.1.12"
     }
   ]
 }
