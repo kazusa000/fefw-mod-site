@@ -231,8 +231,21 @@
         "全主线 3D 演出与 2,849 句日配",
         "现代管弦重编配乐与高清 CG"
       ],
-      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。首次安装和从 23 人版升级都只需 v2.0.0 全量包，请勿再打旧补丁。安装后必须重新执行 Set up。\n升级前先核对并保留一份可回退的旧档。主城保存可能直接写入 Auto，请勿让自动存档成为旧版进度的唯一副本。兼容版 PersonSerialPlus 可读取原 23 人包的 PSP1 扩展档（7608c535ef7ee3e0）。其他扩展指纹或自定义映射请沿用原包和插件，切勿拼接或覆盖 serials.tsv。\n退出游戏和 Viewer。v1.0.0、v1.0.1 用户先删除 mods 下的旧 TK_Firesword_Character 和配套的 PersonSerialPlus。装过体验版的玩家还需清掉旧 TK_Firesword_map 与 TK_FireswordEchoes。请勿删除存档目录。\n核对下方文件大小和 SHA-256。将 ZIP 内 TK_Firesword_Character、TK_Firesword_map、TK_FireswordEchoes、PersonSerialPlus、FEFW_RuntimePatcher 五个文件夹直接解压到游戏的 mods 目录，合并并覆盖同名文件，避免多套一层。与《风花雪月合集》v3.1.0 共存时先装风花雪月，再装本包，共用一份 FEFW_RuntimePatcher 0.3.4。\n启用全部五项，在启动器重新执行 Set up 以加载新增的战役挂接点，完成后再点 Play。要启用完整演出效果，可在 Set up 后双击 mods/TK_FireswordEchoes/theatre/play.cmd 启动。\n兼容版 PersonSerialPlus.dll 必须与随包 256–267 的 12 行 serials.tsv 配套使用。旧编号 256–261 保持不变。回存会采用新指纹 6a7990100e52de0e，切勿降级或停用插件后回存。遇到 PSP1 不兼容、CRC 错误、插件注册失败或 Reliance safety STOP，请退出游戏，不要保存。",
+      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。已装 v2.0.0 并完成 Set up 的玩家请退出游戏和 Viewer，将 v2.0.1 差分补丁直接解压到游戏的 mods 目录，覆盖同名文件即可。无需重跑 Set up，存档完全兼容。\n首次安装、从 23 人版升级或版本不确定时，请先按以下步骤安装 v2.0.0 全量整合包并运行 Set up，再覆盖 v2.0.1 差分补丁。\n升级前先核对并保留一份可回退的旧档。主城保存可能直接写入 Auto，请勿让自动存档成为旧版进度的唯一副本。兼容版 PersonSerialPlus 可读取原 23 人包的 PSP1 扩展档（7608c535ef7ee3e0）。其他扩展指纹或自定义映射请沿用原包和插件，切勿拼接或覆盖 serials.tsv。\n退出游戏和 Viewer。v1.0.0、v1.0.1 用户先删除 mods 下的旧 TK_Firesword_Character 和配套的 PersonSerialPlus。装过体验版的玩家还需清掉旧 TK_Firesword_map 与 TK_FireswordEchoes。请勿删除存档目录。\n核对下方文件大小和 SHA-256。将 v2.0.0 全量整合包内 TK_Firesword_Character、TK_Firesword_map、TK_FireswordEchoes、PersonSerialPlus、FEFW_RuntimePatcher 五个文件夹直接解压到游戏的 mods 目录，合并并覆盖同名文件，避免多套一层。与《风花雪月合集》v3.1.0 共存时先装风花雪月，再装本包，共用一份 FEFW_RuntimePatcher 0.3.4。\n启用全部五项，在启动器重新执行 Set up 以加载新增的战役挂接点，完成后将 v2.0.1 差分补丁解压到 mods 目录，覆盖同名文件，再点 Play。要启用完整演出效果，可在 Set up 后双击 mods/TK_FireswordEchoes/theatre/play.cmd 启动。\n兼容版 PersonSerialPlus.dll 必须与随包 256–267 的 12 行 serials.tsv 配套使用。旧编号 256–261 保持不变。回存会采用新指纹 6a7990100e52de0e，切勿降级或停用插件后回存。遇到 PSP1 不兼容、CRC 错误、插件注册失败或 Reliance safety STOP，请退出游戏，不要保存。",
       "releases": [
+        {
+          "version": "v2.0.1",
+          "date": "2026-12-20",
+          "patch_from": "v2.0.0",
+          "install_hint": "已装 v2.0.0 的玩家请退出游戏和 Viewer，将 v2.0.1 差分热修补丁直接解压覆盖至 mods 目录即可，无需重跑 Set up，存档完全兼容。首次安装请先下载下方的 v2.0.0 全量整合包，安装并运行 Set up，再覆盖本差分补丁。",
+          "notes": "行军地图按 ＋ 选择「章节跳转」，从战前剧情或战前整备开始并获胜后，读完战后剧情即可沿路前往下一章。第 1 章胜利后可直接进入第 2 章《精灵之剑》。跳打第 5 章胜利可前往第 6 章，第 10 章胜利后进入琳篇结局。\n跳过的前置章节按主线进度记为完成，画廊与成就随进度开放。回打旧章不会覆盖更高进度，单独观看战后剧情不会推进。正常主线与战后恢复规则不变。",
+          "download": "https://pan.quark.cn/s/9272d3739783?pwd=2UUP",
+          "archive": {
+            "filename": "烈火之剑合集mod-差分补丁-v2.0.0-to-v2.0.1.zip",
+            "bytes": 518247,
+            "sha256": "c1984d52edf4ac1b9ffead071d1117e0fe7d4bee5dbdded5070b6fff6c774a91"
+          }
+        },
         {
           "version": "v2.0.0",
           "date": "2026-12-19",
