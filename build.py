@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=5">
+  <link rel="stylesheet" href="{root}assets/site.css?v=6">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -90,7 +90,7 @@ def base_game_card(game):
       <strong>首次游玩必下</strong>
     </div>
     <div class="game-spec">
-      <strong>Windows x64 · {escape(game["version"])}</strong>
+      <strong>Windows x64 · 纯净本体 {escape(game["version"])} · 转译器 {escape(game["translator_version"])}</strong>
       <span>{archive["bytes"] / 2**30:.2f} GiB（{archive["bytes"]:,} 字节）</span>
     </div>
     <div class="game-action">{action}</div>
@@ -100,7 +100,7 @@ def base_game_card(game):
       <li>在 <code>fefw-launcher.exe</code> 运行 <strong>Set up</strong></li>
     </ol>
     <p class="game-tip">只玩本体可直接运行 <code>fefw.exe</code>。启动器若提示选择游戏文件夹，请选择解压目录中的 <code>game</code>。</p>
-    <p class="game-checksum">SHA-256 <code>{escape(archive["sha256"])}</code></p>
+    <p class="game-checksum">{escape(archive["filename"])}<span>SHA-256</span><code>{escape(archive["sha256"])}</code></p>
   </section>"""
 
 
@@ -122,7 +122,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>风花雪月合集完整版、Engage 角色、烈火之剑合集、职业扩展、存档编辑器与模型截图工具。</p>
+        <p>下载游戏本体、风花雪月合集、Engage 角色、烈火之剑合集、职业扩展与实用工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -137,10 +137,12 @@ def homepage(catalog):
 
 
 def archive_info(release, label=""):
+    heading = f'\n        <p><strong>{escape(label)}</strong></p>' if label else ""
+    if "legacy_filename" in release:
+        return f'<div class="archive">{heading}<p>{escape(release["legacy_filename"])}</p></div>'
     archive = release["archive"]
     size = archive["bytes"]
     unit = f"{size / 2**30:.2f} GiB" if size >= 2**30 else f"{size / 2**20:.2f} MiB"
-    heading = f'\n        <p><strong>{escape(label)}</strong></p>' if label else ""
     return f"""
       <div class="archive">{heading}
         <p>{escape(archive["filename"])}</p>
@@ -186,6 +188,8 @@ def detail_page(mod, author):
             verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 差分补丁')
     elif archive:
         download_title = "下载单份完整版"
+        if latest.get("install_hint"):
+            version += f'<div class="upgrade-notice"><strong>旧版升级必读</strong><p>{escape(latest["install_hint"])}</p></div>'
         verification = archive_info(latest)
     if mod.get("download_title"):
         download_title = escape(mod["download_title"])
@@ -205,7 +209,8 @@ def detail_page(mod, author):
         link = release["download"]
         action = (f'<a class="text-link" href="{escape(link)}" rel="noopener noreferrer">下载此版本</a>'
                   if link else '<span>下载待开放</span>')
-        if release is latest and archive:
+        # A shared folder may only contain the current release and its prerequisites.
+        if link and link == download:
             action = ""
         releases.append(f"""
 <article class="release">
@@ -248,9 +253,11 @@ def load_catalog(path, *, preview=False):
     catalog = json.loads(path.read_text(encoding="utf-8"))
     game = catalog["base_game"]
     version_parts(game["version"])
+    version_parts("v" + game["translator_version"])
     archive = game["archive"]
     if (not re.fullmatch(r"[^/\\]+\.zip", archive["filename"])
             or game["version"] not in archive["filename"]
+            or not archive["filename"].endswith(f'-recomp-{game["translator_version"]}.zip')
             or type(archive["bytes"]) is not int or archive["bytes"] <= 0
             or not re.fullmatch(r"[a-fA-F0-9]{64}", archive["sha256"])):
         raise ValueError("游戏本体的文件名、版本、字节数或 SHA-256 有误。")
@@ -291,6 +298,10 @@ def load_catalog(path, *, preview=False):
                 raise ValueError(f"{slug} {version}：请使用 YYYY-MM-DD 日期格式。")
             if not release["notes"].strip():
                 raise ValueError(f"{slug} {version}：请填写更新内容。")
+            if "legacy_filename" in release:
+                if ("archive" in release or "patch_from" in release
+                        or not re.fullmatch(r"[^/\\]+-[0-9]{8}-[0-9]{4}\.zip", release["legacy_filename"])):
+                    raise ValueError(f"{slug} {version}：请核对旧版全量包的时间戳文件名。")
             if "archive" in release:
                 archive = release["archive"]
                 if (not re.fullmatch(r"[^/\\]+-" + re.escape(version) + r"\.zip", archive["filename"])
@@ -307,7 +318,7 @@ def load_catalog(path, *, preview=False):
             if "patch_from" not in release:
                 continue
             base = by_version.get(release["patch_from"])
-            if (not base or not base.get("archive") or not release.get("archive")
+            if (not base or not (base.get("archive") or base.get("legacy_filename")) or not release.get("archive")
                     or version_parts(base["version"]) >= version_parts(release["version"])
                     or not release["archive"]["filename"].endswith(f'-{base["version"]}-to-{release["version"]}.zip')
                     or (release["download"] and release["download"] != base["download"])):
