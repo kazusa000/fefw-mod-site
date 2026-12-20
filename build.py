@@ -40,7 +40,7 @@ def document(title, main, description="", root="./"):
 <a class="skip" href="#content">跳到正文</a>
 <header class="site-header"><div class="wrap nav-bar">
   <a class="brand" href="{root}"><span aria-hidden="true" class="brand-icon">万</span><span>万缕千丝</span><span class="brand-caption">模组发布站</span></a>
-  <nav aria-label="主要导航"><a href="{root}#base-game">前置环境</a><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
+  <nav aria-label="主要导航"><a href="{root}#base-game">游戏本体</a><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
 </div></header>
 """
     footer = '<footer class="site-footer"><div class="wrap">万缕千丝 PC 转译版 · 同人 Mod</div></footer>'
@@ -79,19 +79,19 @@ def setup_note(package):
     link = package["download"]
     action = "链接待开放"
     if link:
-        action = f'<a class="text-link" href="{escape(link)}" rel="noopener noreferrer">基础环境包（夸克）</a>'
+        action = f'<a class="text-link" href="{escape(link)}" rel="noopener noreferrer">获取游戏本体（夸克）</a>'
         password = parse_qs(urlsplit(link).query).get("pwd", [""])[0]
         if password:
             action += f'<span>提取码 <code>{escape(password)}</code></span>'
     return f"""
   <section id="base-game" class="wrap setup-note" aria-labelledby="setup-title">
     <div class="setup-row">
-      <h2 id="setup-title">前置运行环境</h2>
+      <h2 id="setup-title">游戏本体</h2>
       <span>{escape(package["version"])} · {archive["bytes"] / 2**30:.2f} GiB · Windows x64</span>
       <div class="setup-link">{action}</div>
     </div>
     <ol class="setup-steps">
-      <li>解压基础环境包</li>
+      <li>解压本体压缩包</li>
       <li>将扩展包解压到 <code>mods</code> 目录</li>
       <li>在 <code>fefw-launcher.exe</code> 中点击 Set up</li>
     </ol>
@@ -225,7 +225,7 @@ def detail_page(mod, author):
       <figure><img src="{root}assets/{escape(mod["cover"])}" alt="{escape(label)}展示图"></figure>
     </header>
     <aside class="download-box" aria-labelledby="download-title">
-      <a class="setup-reference" href="{root}#base-game">前置环境</a>
+      <a class="setup-reference" href="{root}#base-game">游戏本体</a>
       <h2 id="download-title">{download_title}</h2>
       {version}
       {primary}
