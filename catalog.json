@@ -1,4 +1,13 @@
 {
+  "base_game": {
+    "version": "v1.1.1",
+    "download": null,
+    "archive": {
+      "filename": "火焰纹章-万缕千丝-PC纯净本体-v1.1.1-recomp-0.6.1.zip",
+      "bytes": 29574598278,
+      "sha256": "789f72ad264169c6fe203376fc495803f20bd95b1bc6be11e8e1281a1aa8a9c7"
+    }
+  },
   "authors": [
     {
       "name": "Touma丶Kazusa丶",

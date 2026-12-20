@@ -40,7 +40,7 @@ def document(title, main, description="", root="./"):
 <a class="skip" href="#content">跳到正文</a>
 <header class="site-header"><div class="wrap nav-bar">
   <a class="brand" href="{root}"><span aria-hidden="true" class="brand-icon">万</span><span>万缕千丝</span><span class="brand-caption">模组发布站</span></a>
-  <nav aria-label="主要导航"><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
+  <nav aria-label="主要导航"><a class="game-nav" href="{root}#base-game">游戏本体</a><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
 </div></header>
 """
     footer = '<footer class="site-footer"><div class="wrap">万缕千丝 PC 转译版 · 同人 Mod</div></footer>'
@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=4">
+  <link rel="stylesheet" href="{root}assets/site.css?v=5">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -72,6 +72,36 @@ def card(mod):
     <span class="card-action">{action}</span>
   </div>
 </a>"""
+
+
+def base_game_card(game):
+    archive = game["archive"]
+    link = game["download"]
+    action = '<span class="game-pending">夸克链接待填</span>'
+    if link:
+        action = f'<a class="button primary" href="{escape(link)}" rel="noopener noreferrer">夸克网盘下载本体</a>'
+        password = parse_qs(urlsplit(link).query).get("pwd", [""])[0]
+        if password:
+            action += f'<span>提取码 <strong>{escape(password)}</strong></span>'
+    return f"""
+  <section id="base-game" class="wrap game-panel" aria-labelledby="game-title">
+    <div class="game-heading">
+      <h2 id="game-title"><span>《火焰纹章：万缕千丝》</span>游戏本体下载</h2>
+      <strong>首次游玩必下</strong>
+    </div>
+    <div class="game-spec">
+      <strong>Windows x64 · {escape(game["version"])}</strong>
+      <span>{archive["bytes"] / 2**30:.2f} GiB（{archive["bytes"]:,} 字节）</span>
+    </div>
+    <div class="game-action">{action}</div>
+    <ol class="game-steps">
+      <li>解压游戏本体</li>
+      <li>将扩展包解压到 <code>mods</code></li>
+      <li>在 <code>fefw-launcher.exe</code> 运行 <strong>Set up</strong></li>
+    </ol>
+    <p class="game-tip">只玩本体可直接运行 <code>fefw.exe</code>。启动器若提示选择游戏文件夹，请选择解压目录中的 <code>game</code>。</p>
+    <p class="game-checksum">SHA-256 <code>{escape(archive["sha256"])}</code></p>
+  </section>"""
 
 
 def homepage(catalog):
@@ -98,6 +128,7 @@ def homepage(catalog):
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
     </div>
   </section>
+  {base_game_card(catalog["base_game"])}
   <section id="mods" class="wrap mod-index">
     <h2>全部 Mod</h2>
     <div id="authors">{"".join(authors)}</div>
@@ -194,6 +225,7 @@ def detail_page(mod, author):
       <figure><img src="{root}assets/{escape(mod["cover"])}" alt="{escape(label)}展示图"></figure>
     </header>
     <aside class="download-box" aria-labelledby="download-title">
+      <a class="game-prerequisite" href="{root}#base-game">还没安装游戏？<strong>下载游戏本体 <span aria-hidden="true">→</span></strong></a>
       <h2 id="download-title">{download_title}</h2>
       {version}
       {primary}
@@ -214,6 +246,18 @@ def detail_page(mod, author):
 
 def load_catalog(path, *, preview=False):
     catalog = json.loads(path.read_text(encoding="utf-8"))
+    game = catalog["base_game"]
+    version_parts(game["version"])
+    archive = game["archive"]
+    if (not re.fullmatch(r"[^/\\]+\.zip", archive["filename"])
+            or game["version"] not in archive["filename"]
+            or type(archive["bytes"]) is not int or archive["bytes"] <= 0
+            or not re.fullmatch(r"[a-fA-F0-9]{64}", archive["sha256"])):
+        raise ValueError("游戏本体的文件名、版本、字节数或 SHA-256 有误。")
+    if game["download"] is not None:
+        validate_download(game["download"])
+    elif not preview:
+        raise ValueError("请补齐游戏本体的夸克链接，或用 --preview 本地预览。")
     authors = {author["name"]: author for author in catalog["authors"]}
     if len(authors) != len(catalog["authors"]):
         raise ValueError("作者名称必须唯一。")
