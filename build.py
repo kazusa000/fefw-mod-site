@@ -40,7 +40,7 @@ def document(title, main, description="", root="./"):
 <a class="skip" href="#content">跳到正文</a>
 <header class="site-header"><div class="wrap nav-bar">
   <a class="brand" href="{root}"><span aria-hidden="true" class="brand-icon">万</span><span>万缕千丝</span><span class="brand-caption">模组发布站</span></a>
-  <nav aria-label="主要导航"><a class="game-nav" href="{root}#base-game">游戏本体</a><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
+  <nav aria-label="主要导航"><a href="{root}#base-game">前置环境</a><a href="{root}#mods">全部 Mod</a><a href="{root}#authors">作者</a></nav>
 </div></header>
 """
     footer = '<footer class="site-footer"><div class="wrap">万缕千丝 PC 转译版 · 同人 Mod</div></footer>'
@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=6">
+  <link rel="stylesheet" href="{root}assets/site.css?v=7">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -74,33 +74,28 @@ def card(mod):
 </a>"""
 
 
-def base_game_card(game):
-    archive = game["archive"]
-    link = game["download"]
-    action = '<span class="game-pending">夸克链接待填</span>'
+def setup_note(package):
+    archive = package["archive"]
+    link = package["download"]
+    action = "链接待开放"
     if link:
-        action = f'<a class="button primary" href="{escape(link)}" rel="noopener noreferrer">夸克网盘下载本体</a>'
+        action = f'<a class="text-link" href="{escape(link)}" rel="noopener noreferrer">基础环境包（夸克）</a>'
         password = parse_qs(urlsplit(link).query).get("pwd", [""])[0]
         if password:
-            action += f'<span>提取码 <strong>{escape(password)}</strong></span>'
+            action += f'<span>提取码 <code>{escape(password)}</code></span>'
     return f"""
-  <section id="base-game" class="wrap game-panel" aria-labelledby="game-title">
-    <div class="game-heading">
-      <h2 id="game-title"><span>《火焰纹章：万缕千丝》</span>游戏本体下载</h2>
-      <strong>首次游玩必下</strong>
+  <section id="base-game" class="wrap setup-note" aria-labelledby="setup-title">
+    <div class="setup-row">
+      <h2 id="setup-title">前置运行环境</h2>
+      <span>{escape(package["version"])} · {archive["bytes"] / 2**30:.2f} GiB · Windows x64</span>
+      <div class="setup-link">{action}</div>
     </div>
-    <div class="game-spec">
-      <strong>Windows x64 · 纯净本体 {escape(game["version"])} · 转译器 {escape(game["translator_version"])}</strong>
-      <span>{archive["bytes"] / 2**30:.2f} GiB（{archive["bytes"]:,} 字节）</span>
-    </div>
-    <div class="game-action">{action}</div>
-    <ol class="game-steps">
-      <li>解压游戏本体</li>
-      <li>将扩展包解压到 <code>mods</code></li>
-      <li>在 <code>fefw-launcher.exe</code> 运行 <strong>Set up</strong></li>
+    <ol class="setup-steps">
+      <li>解压基础环境包</li>
+      <li>将扩展包解压到 <code>mods</code> 目录</li>
+      <li>在 <code>fefw-launcher.exe</code> 中点击 Set up</li>
     </ol>
-    <p class="game-tip">只玩本体可直接运行 <code>fefw.exe</code>。启动器若提示选择游戏文件夹，请选择解压目录中的 <code>game</code>。</p>
-    <p class="game-checksum">{escape(archive["filename"])}<span>SHA-256</span><code>{escape(archive["sha256"])}</code></p>
+    <p class="setup-checksum">SHA-256 <code>{escape(archive["sha256"])}</code></p>
   </section>"""
 
 
@@ -122,13 +117,13 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>下载游戏本体、风花雪月合集、Engage 角色、烈火之剑合集、职业扩展与实用工具。</p>
+        <p>下载风花雪月合集、Engage 角色、烈火之剑合集、职业扩展与实用工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
     </div>
   </section>
-  {base_game_card(catalog["base_game"])}
+  {setup_note(catalog["base_game"])}
   <section id="mods" class="wrap mod-index">
     <h2>全部 Mod</h2>
     <div id="authors">{"".join(authors)}</div>
@@ -230,7 +225,7 @@ def detail_page(mod, author):
       <figure><img src="{root}assets/{escape(mod["cover"])}" alt="{escape(label)}展示图"></figure>
     </header>
     <aside class="download-box" aria-labelledby="download-title">
-      <a class="game-prerequisite" href="{root}#base-game">还没安装游戏？<strong>下载游戏本体 <span aria-hidden="true">→</span></strong></a>
+      <a class="setup-reference" href="{root}#base-game">前置环境</a>
       <h2 id="download-title">{download_title}</h2>
       {version}
       {primary}
