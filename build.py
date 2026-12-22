@@ -192,6 +192,12 @@ def detail_page(mod, author):
     if mod.get("download_title"):
         download_title = escape(mod["download_title"])
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
+    links = [
+        f'<a class="text-link" href="{escape(mod[key])}" rel="noopener noreferrer">{text}</a>'
+        for key, text in (("google_drive", "Google Drive 下载"), ("gamebanana", "GameBanana 帖子"))
+        if key in mod
+    ]
+    extra_links = f'<p class="code">{" · ".join(links)}</p>' if links else ""
     subtitle = f'<span class="subtitle">{escape(mod["subtitle"])}</span>' if mod.get("subtitle") else ""
     guide = ""
     if mod.get("guide"):
@@ -232,7 +238,7 @@ def detail_page(mod, author):
       <h2 id="download-title">{download_title}</h2>
       {version}
       {primary}
-      {code}
+      {code}{extra_links}
       {verification}
       {video}
       {source}
@@ -287,6 +293,10 @@ def load_catalog(path, *, preview=False):
         releases = mod.get("releases", [])
         if mod.get("source") and not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/?", mod["source"]):
             raise ValueError(f"{slug}：源码链接必须指向公开 GitHub 仓库。")
+        if "google_drive" in mod and not re.fullmatch(r"https://drive\.google\.com/drive/folders/[\w-]+", mod["google_drive"], re.ASCII):
+            raise ValueError(f"{slug}：Google Drive 链接必须指向分享目录。")
+        if "gamebanana" in mod and not re.fullmatch(r"https://gamebanana\.com/mods/[0-9]+", mod["gamebanana"]):
+            raise ValueError(f"{slug}：GameBanana 链接必须指向 Mod 帖子。")
         if not releases:
             if not mod.get("download"):
                 raise ValueError(f"{slug}：至少需要一条版本记录或一个独立工具下载链接。")
