@@ -18,6 +18,8 @@
   "mods": [
     {
       "slug": "expansion-1",
+      "google_drive": "https://drive.google.com/drive/folders/1oEw1brMdLi3yVJuktlnHdKdnjNi4go-a",
+      "gamebanana": "https://gamebanana.com/mods/761591",
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第一弹",
       "category": "职业扩展",
@@ -75,6 +77,7 @@
     },
     {
       "slug": "three-houses",
+      "gamebanana": "https://gamebanana.com/mods/751029",
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第二弹",
       "subtitle": "风花雪月合集",
@@ -199,6 +202,8 @@
     },
     {
       "slug": "engage",
+      "google_drive": "https://drive.google.com/drive/folders/1GfItwzx80dt92oH9-3ZEjMo4raaP_Ynr",
+      "gamebanana": "https://gamebanana.com/mods/761597",
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第三弹",
       "subtitle": "Engage 篇",
