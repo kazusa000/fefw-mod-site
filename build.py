@@ -182,10 +182,13 @@ def detail_page(mod, author):
         for patch in chain[1:]:
             verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 差分补丁')
     elif archive:
-        download_title = "下载单份完整版"
+        patches = latest.get("direct_patches", {})
+        download_title = "下载全量包或直升补丁" if patches else "下载单份完整版"
         if latest.get("install_hint"):
             version += f'<div class="upgrade-notice"><strong>旧版升级必读</strong><p>{escape(latest["install_hint"])}</p></div>'
-        verification = archive_info(latest)
+        verification = archive_info(latest, f'{latest["version"]} 全量包' if patches else "")
+        for base, patch in patches.items():
+            verification += archive_info({"archive": patch}, f'{base} → {latest["version"]} 直升补丁')
     if mod.get("download_title"):
         download_title = escape(mod["download_title"])
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
@@ -244,6 +247,13 @@ def detail_page(mod, author):
 </main>""", mod["description"], root=root)
 
 
+def validate_archive(archive, suffix, label):
+    if (not re.fullmatch(r"[^/\\]+-" + re.escape(suffix) + r"\.zip", archive["filename"])
+            or type(archive["bytes"]) is not int or archive["bytes"] <= 0
+            or not re.fullmatch(r"[a-fA-F0-9]{64}", archive["sha256"])):
+        raise ValueError(f"{label}：请核对文件名、字节数和 SHA-256。")
+
+
 def load_catalog(path, *, preview=False):
     catalog = json.loads(path.read_text(encoding="utf-8"))
     game = catalog["base_game"]
@@ -298,11 +308,7 @@ def load_catalog(path, *, preview=False):
                         or not re.fullmatch(r"[^/\\]+-[0-9]{8}-[0-9]{4}\.zip", release["legacy_filename"])):
                     raise ValueError(f"{slug} {version}：请核对旧版全量包的时间戳文件名。")
             if "archive" in release:
-                archive = release["archive"]
-                if (not re.fullmatch(r"[^/\\]+-" + re.escape(version) + r"\.zip", archive["filename"])
-                        or type(archive["bytes"]) is not int or archive["bytes"] <= 0
-                        or not re.fullmatch(r"[a-fA-F0-9]{64}", archive["sha256"])):
-                    raise ValueError(f"{slug} {version}：请核对文件名、字节数和 SHA-256。")
+                validate_archive(release["archive"], version, f"{slug} {version}")
             if release["download"] is None:
                 if not preview:
                     raise ValueError(f"{slug} {version}：请补齐夸克链接，或用 --preview 本地预览。")
@@ -310,6 +316,12 @@ def load_catalog(path, *, preview=False):
                 validate_download(release["download"])
         by_version = {r["version"]: r for r in releases}
         for release in releases:
+            version = release["version"]
+            for base_version, patch in release.get("direct_patches", {}).items():
+                if ("patch_from" in release or "archive" not in release or base_version not in by_version
+                        or version_parts(base_version) >= version_parts(version)):
+                    raise ValueError(f"{slug} {version}：直升补丁需要当前全量包和有效的旧版本。")
+                validate_archive(patch, f"{base_version}-to-{version}", f"{slug} {base_version} → {version}")
             if "patch_from" not in release:
                 continue
             base = by_version.get(release["patch_from"])

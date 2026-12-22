@@ -251,13 +251,37 @@
       "highlights": [
         "29 名可招募角色",
         "琳线全员 34 人",
-        "46 名 3D 角色与五元音口型",
+        "46 名 3D 角色与 100 Hz 五元音口型",
         "12 战 3D 重制地图",
-        "全主线 3D 演出与 2,849 句日配",
-        "现代管弦重编配乐与高清 CG"
+        "全 12 章 2,849 条情感日配",
+        "全主线 3D 演出与新版片头"
       ],
-      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。已装 v2.0.0 并完成 Set up 的玩家请退出游戏和 Viewer，将 v2.0.1 差分补丁直接解压到游戏的 mods 目录，覆盖同名文件即可。无需重跑 Set up，存档完全兼容。\n首次安装、从 23 人版升级或版本不确定时，请先按以下步骤安装 v2.0.0 全量整合包并运行 Set up，再覆盖 v2.0.1 差分补丁。\n升级前先核对并保留一份可回退的旧档。主城保存可能直接写入 Auto，请勿让自动存档成为旧版进度的唯一副本。兼容版 PersonSerialPlus 可读取原 23 人包的 PSP1 扩展档（7608c535ef7ee3e0）。其他扩展指纹或自定义映射请沿用原包和插件，切勿拼接或覆盖 serials.tsv。\n退出游戏和 Viewer。v1.0.0、v1.0.1 用户先删除 mods 下的旧 TK_Firesword_Character 和配套的 PersonSerialPlus。装过体验版的玩家还需清掉旧 TK_Firesword_map 与 TK_FireswordEchoes。请勿删除存档目录。\n核对下方文件大小和 SHA-256。将 v2.0.0 全量整合包内 TK_Firesword_Character、TK_Firesword_map、TK_FireswordEchoes、PersonSerialPlus、FEFW_RuntimePatcher 五个文件夹直接解压到游戏的 mods 目录，合并并覆盖同名文件，避免多套一层。与《风花雪月合集》v3.1.0 共存时先装风花雪月，再装本包，共用一份 FEFW_RuntimePatcher 0.3.4。\n启用全部五项，在启动器重新执行 Set up 以加载新增的战役挂接点，完成后将 v2.0.1 差分补丁解压到 mods 目录，覆盖同名文件，再点 Play。要启用完整演出效果，可在 Set up 后双击 mods/TK_FireswordEchoes/theatre/play.cmd 启动。\n兼容版 PersonSerialPlus.dll 必须与随包 256–267 的 12 行 serials.tsv 配套使用。旧编号 256–261 保持不变。回存会采用新指纹 6a7990100e52de0e，切勿降级或停用插件后回存。遇到 PSP1 不兼容、CRC 错误、插件注册失败或 Reliance safety STOP，请退出游戏，不要保存。",
+      "guide": "适用于《万缕千丝》Windows x64 PC 转译版 v1.1.1（DB93B012）。安装前请退出游戏和 Viewer，核对所选 ZIP 的大小与 SHA-256。\n已装 v2.0.0 或 v2.0.1 的玩家只需下载与当前版本匹配的一个直升补丁。已从 v2.0.0 升到 v2.0.1 的玩家请选择 v2.0.1 → v2.1.0。将补丁解压到游戏的 mods 目录，合并 TK_FireswordEchoes 文件夹并覆盖同名文件。无需删除模组文件，可移除 mods 根目录下旧版的安装与更新说明。\n覆盖后保持五项模组启用，在启动器重新运行一次 Set up，让五元音实时口型所需的 4 个挂接点全部生效。原有存档完整保留，无需开新档。请勿叠加两个补丁或再覆盖旧版补丁。\n首次安装、从 23 人版升级或版本不确定时，请使用 v2.1.0 全量包。包内已含全部前置，无需另打补丁。\n升级前先核对并保留一份可回退的旧档。主城保存可能直接写入 Auto，请勿让自动存档成为旧版进度的唯一副本。兼容版 PersonSerialPlus 可读取原 23 人包的 PSP1 扩展档（7608c535ef7ee3e0）。其他扩展指纹或自定义映射请沿用原包和插件，切勿拼接或覆盖 serials.tsv。\nv1.0.0、v1.0.1 用户先删除 mods 下的旧 TK_Firesword_Character 和配套的 PersonSerialPlus。装过体验版的玩家还需清掉旧 TK_Firesword_map 与 TK_FireswordEchoes。请勿删除存档目录。\n将 v2.1.0 全量包内 TK_Firesword_Character、TK_Firesword_map、TK_FireswordEchoes、PersonSerialPlus、FEFW_RuntimePatcher 五个文件夹直接解压到游戏的 mods 目录，合并并覆盖同名文件，避免多套一层。与《风花雪月合集》v3.1.0 共存时先装风花雪月，再装本包，共用一份 FEFW_RuntimePatcher 0.3.4。\n全量安装后启用全部五项，在启动器运行一次 Set up，完成后再点 Play。要启用完整演出效果，可在 Set up 后双击 mods/TK_FireswordEchoes/theatre/play.cmd 启动。\n兼容版 PersonSerialPlus.dll 必须与随包 256–267 的 12 行 serials.tsv 配套使用。旧编号 256–261 保持不变。回存会采用新指纹 6a7990100e52de0e，切勿降级或停用插件后回存。遇到 PSP1 不兼容、CRC 错误、插件注册失败或 Reliance safety STOP，请退出游戏，不要保存。",
       "releases": [
+        {
+          "version": "v2.1.0",
+          "date": "2026-12-22",
+          "install_hint": "从 v2.0.0 或 v2.0.1 升级到 v2.1.0 后，必须在启动器重新运行一次 Set up。原有存档完整保留，无需开新档。请按当前版本二选一，只装对应的直升补丁。首次安装或版本不明请选全量包。",
+          "notes": "本次仅更新琳篇。从 v2.0.0 或 v2.0.1 升级后，请在启动器重新运行一次 Set up。原有存档完整保留，无需开新档。\n\n【全 12 章日语配音重录】\n序章到第 10 章，含第 7 章外传，共 2,849 条日语台词全部换用 IndexTTS-2.5 情感配音。53 个声部搭配 98 组情绪参考，让角色说出紧张、犹豫与喜悦。按新配音以 100 Hz 重新计算全部五元音实时口型，56.7 秒新版片头也重新编排了镜头与旁白节奏。\n\n【3D 演出三项升级】\n· 角色到场。补齐主线 43 页中缺席的 3D 角色与载具，原厂 3D 地上天马、战马、弩车、卫兵、士兵、老人、村民、黑牙成员和盗贼全部现身，解决这些场景里只闻其声或突然切到静图的问题。303 页访村与店铺对话加入现场 3D NPC，119 页教学也有 3D 角色出场。\n· 表情与反应。面部表情从 7 种增至 20 种，新增 1,815 条听者反应。角色会随对话挑眉、转移视线或眨眼。\n· 动作与走位。剧情动作从 17 种增至 68 种，涵盖走位、转身、护马、拔剑、倒地、递物和病榻前的角色调度。\n\n【章节跳转】\n保留 v2.0.1 的主线进度修复。在行军地图按 ＋ 选择「章节跳转」，从战前剧情或战前整备开始，获胜并读完战后剧情即可前往下一章。回打旧章不会倒退主线进度，单独观看战后剧情只供回顾。",
+          "download": "https://pan.quark.cn/s/73317d8a3601?pwd=ZESL",
+          "archive": {
+            "filename": "烈火之剑合集mod-解压放到mods下面-v2.1.0.zip",
+            "bytes": 1735574087,
+            "sha256": "40154e9c774915a5981f31af657c5ca520aa82252af5fe0ba82dc67d898e3fa4"
+          },
+          "direct_patches": {
+            "v2.0.0": {
+              "filename": "烈火之剑合集mod-差分补丁-v2.0.0-to-v2.1.0.zip",
+              "bytes": 130933864,
+              "sha256": "f88c02db332c9c45b1dff0e5c9f05fc44e089b2a3c806cee3d32ed3bcf19dcec"
+            },
+            "v2.0.1": {
+              "filename": "烈火之剑合集mod-差分补丁-v2.0.1-to-v2.1.0.zip",
+              "bytes": 130933864,
+              "sha256": "f88c02db332c9c45b1dff0e5c9f05fc44e089b2a3c806cee3d32ed3bcf19dcec"
+            }
+          }
+        },
         {
           "version": "v2.0.1",
           "date": "2026-12-20",
