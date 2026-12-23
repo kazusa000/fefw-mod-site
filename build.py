@@ -188,7 +188,8 @@ def detail_page(mod, author):
             version += f'<div class="upgrade-notice"><strong>旧版升级必读</strong><p>{escape(latest["install_hint"])}</p></div>'
         verification = archive_info(latest, f'{latest["version"]} 全量包' if patches else "")
         for base, patch in patches.items():
-            verification += archive_info({"archive": patch}, f'{base} → {latest["version"]} 直升补丁')
+            bases = " / ".join([base, *patch.get("also_from", [])])
+            verification += archive_info({"archive": patch}, f'{bases} → {latest["version"]} 直升补丁')
     if mod.get("download_title"):
         download_title = escape(mod["download_title"])
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
@@ -334,11 +335,21 @@ def load_catalog(path, *, preview=False):
         by_version = {r["version"]: r for r in releases}
         for release in releases:
             version = release["version"]
-            for base_version, patch in release.get("direct_patches", {}).items():
+            patches = release.get("direct_patches", {})
+            covered = set(patches)
+            for base_version, patch in patches.items():
                 if ("patch_from" in release or "archive" not in release or base_version not in by_version
                         or version_parts(base_version) >= version_parts(version)):
                     raise ValueError(f"{slug} {version}：直升补丁需要当前全量包和有效的旧版本。")
                 validate_archive(patch, f"{base_version}-to-{version}", f"{slug} {base_version} → {version}")
+                extra = patch.get("also_from", [])
+                if not isinstance(extra, list):
+                    raise ValueError(f"{slug} {version}：请用列表填写共用补丁的旧版本。")
+                for other in extra:
+                    if (not isinstance(other, str) or other not in by_version or other in covered
+                            or not version_parts(base_version) < version_parts(other) < version_parts(version)):
+                        raise ValueError(f"{slug} {version}：共用补丁的旧版本无效或重复。")
+                    covered.add(other)
             if "patch_from" not in release:
                 continue
             base = by_version.get(release["patch_from"])
