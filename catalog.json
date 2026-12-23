@@ -207,8 +207,8 @@
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第三弹",
       "subtitle": "Engage 合集",
-      "category": "全量包 · 2.28 GiB",
-      "description": "v2.0.0 将 87 名可招募角色、25 张艾雷欧斯战场与运行时整合为一个 ZIP。到鞑古席翁上城区招募伙伴，再找神龙王琉米艾尔挑选战场。穿越影子原野，在弗鲁鲁港迎战六名将领，或在终章挑战占地 3×3 的邪龙。",
+      "category": "全量包 2.28 GiB + 补丁 201 KB",
+      "description": "合集收录 87 名可招募角色和 25 张艾雷欧斯战场。v2.0.1 修正了敌军的性别、兵种、移动类型与武器类别。到鞑古席翁上城区招募伙伴，再找神龙王琉米艾尔挑选战场。穿越影子原野，在弗鲁鲁港迎战六名将领，或在终章挑战占地 3×3 的邪龙。",
       "cover": "third.webp",
       "highlights": [
         "87 名可招募角色",
@@ -217,12 +217,25 @@
         "39 件专属武器",
         "动态等级与巨型单位"
       ],
-      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。首次安装或升级都只需下载一份 Engage 合集 v2.0.0。请用支持 ZIP64 的工具解压，解压后约占 2.40 GiB。可沿用旧存档，也可与风花雪月合集共用。\n完全退出游戏，将 ZIP 直接解压到游戏的 mods 目录，合并同名文件夹。确认 FEFW_RuntimePatcher、TK_Engage_Character 和 TK_Engage_map 三个文件夹并列在 mods 下，外面不要多套一层。共用的 FEFW_RuntimePatcher 只保留一份。\n在启动器中运行 Set up，完成后点 Play。每次更新后也请运行 Set up。\n在鞑古席翁上城区找 Engage 招募联络人打开名册。在联络人东侧与神龙王琉米艾尔交谈，翻阅两页告示板。选中地图可预览，确认后进入整备。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。可沿用旧存档，也可与风花雪月合集共用。安装前请完全退出游戏。\n首次安装或从更早版本升级，请先用支持 ZIP64 的工具将 v2.0.0 全量合集包解压到游戏的 mods 目录，解压后约占 2.40 GiB。已装 v2.0.0 的玩家可跳过这一步。\n将 v2.0.0-to-v2.0.1 差分补丁（约 201 KB）也解压到 mods 目录，合并 TK_Engage_map 文件夹并覆盖同名文件。补丁不能单独安装。\n确认 FEFW_RuntimePatcher、TK_Engage_Character 和 TK_Engage_map 三个文件夹并列在 mods 下，外面不要多套一层。共用的 FEFW_RuntimePatcher 只保留一份。\n安装或更新后，在启动器中运行一次 Set up，完成后点 Play。\n在鞑古席翁上城区找 Engage 招募联络人打开名册。在联络人东侧与神龙王琉米艾尔交谈，翻阅两页告示板。选中地图可预览，确认后进入整备。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
       "screenshots": {
         "engage-elyos.webp": "Engage 合集中的艾雷欧斯战场与敌人",
         "engage-battlefields.webp": "25 张战场实机总览，按章节顺序排列"
       },
       "releases": [
+        {
+          "version": "v2.0.1",
+          "date": "2026-12-23",
+          "notes": "1. 修复全部 25 关中的 101 处敌军性别错配。\n2. 将此前统一归为土匪的 72 名斧兵按阵营重新划分，恢复正规军和海贼的兵种。\n3. 修正 32 名狂斗士和勇士误配要塞大盾的问题，恢复为步行勇士。\n4. 修正 19 处移动类型和 169 处武器大类错误，重新编译动态等级 DLL。",
+          "download": "https://pan.quark.cn/s/e66309c6840d?pwd=x5gu",
+          "archive": {
+            "filename": "Engage合集mod-差分补丁-v2.0.0-to-v2.0.1.zip",
+            "bytes": 205740,
+            "sha256": "5a9ae6df774d9af1b947168b5438ba9fa4745412ef244b30954295556d95a45d"
+          },
+          "patch_from": "v2.0.0",
+          "install_hint": "已装 v2.0.0 只需下载约 201 KB 的差分补丁，直接解压到 mods 并覆盖同名文件。首次安装请先下载并解压 v2.0.0 全量合集包到 mods，再覆盖补丁。完成后运行一次 Set up。"
+        },
         {
           "version": "v2.0.0",
           "date": "2026-12-23",
