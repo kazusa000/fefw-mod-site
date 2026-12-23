@@ -117,7 +117,7 @@ def homepage(catalog):
       <div class="masthead-copy">
         <p class="eyebrow">PC 转译版</p>
         <h1>万缕千丝<span>模组发布站</span></h1>
-        <p>下载风花雪月合集、Engage 角色、烈火之剑合集、职业扩展与实用工具。</p>
+        <p>下载风花雪月合集、Engage 合集、烈火之剑合集、职业扩展与实用工具。</p>
         <a class="button light" href="#mods">浏览 Mod</a>
       </div>
       <figure class="masthead-art"><img src="./assets/hero.webp" alt="风花雪月篇的艾黛尔贾特实机造型" width="590" height="477" fetchpriority="high"></figure>
@@ -207,6 +207,10 @@ def detail_page(mod, author):
             paragraphs += f"<pre><code>{commands}</code></pre>"
         guide = f'<section class="prose"><h2>安装与使用</h2>{paragraphs}</section>'
     facts = "".join(f"<li>{escape(fact)}</li>" for fact in mod["highlights"])
+    screenshots = "".join(
+        f'<figure><a href="{root}assets/{image}"><img src="{root}assets/{image}" alt="{escape(alt)}" loading="lazy"></a></figure>'
+        for image, alt in mod.get("screenshots", {}).items()
+    )
     releases = []
     for release in history:
         published = escape(release["date"])
@@ -246,7 +250,7 @@ def detail_page(mod, author):
     </aside>
     <div class="detail-body">
       <ul class="facts">{facts}</ul>
-      {guide}
+      {guide}{screenshots}
       {release_section}
     </div>
   </div>
@@ -289,6 +293,9 @@ def load_catalog(path, *, preview=False):
             raise ValueError(f"{slug}：作者必须先加入作者列表。")
         if not re.fullmatch(r"[a-z0-9-]+\.(?:webp|svg)", mod["cover"]) or not (ROOT / "assets" / mod["cover"]).is_file():
             raise ValueError(f"{slug}：封面文件缺失或不在 assets 中。")
+        for image, alt in mod.get("screenshots", {}).items():
+            if not re.fullmatch(r"[a-z0-9-]+\.webp", image) or not (ROOT / "assets" / image).is_file() or not alt.strip():
+                raise ValueError(f"{slug}：请核对截图文件及其说明。")
         seen_versions = set()
         releases = mod.get("releases", [])
         if mod.get("source") and not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/?", mod["source"]):

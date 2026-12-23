@@ -206,19 +206,34 @@
       "gamebanana": "https://gamebanana.com/mods/761597",
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第三弹",
-      "subtitle": "Engage 篇",
-      "category": "角色扩展",
-      "description": "87 名《火焰纹章 Engage》角色登场（含 23 位历代纹章士），配备 87 项独立个人特技与专属图标、全员 10 组动态表情、2,477 条日语原声与 5,568 句据点日语对白（附 TTS 开关.cmd，可随时关闭合成语音）。收录 39 件专属手持武器，含三段锻造强化与对应战技。",
+      "subtitle": "Engage 合集",
+      "category": "全量包 · 2.28 GiB",
+      "description": "v2.0.0 将 87 名可招募角色、25 张艾雷欧斯战场与运行时整合为一个 ZIP。到鞑古席翁上城区招募伙伴，再找神龙王琉米艾尔挑选战场。穿越影子原野，在弗鲁鲁港迎战六名将领，或在终章挑战占地 3×3 的邪龙。",
       "cover": "third.webp",
       "highlights": [
         "87 名可招募角色",
-        "39 件专属武器与战技",
-        "87 项个人特技",
-        "全员 10 组动态表情",
-        "日语原声与据点对白"
+        "25 张独立战场",
+        "54 种新敌人与首领",
+        "39 件专属武器",
+        "动态等级与巨型单位"
       ],
-      "guide": "把压缩包里的 TK_Engage_Character 与 FEFW_RuntimePatcher 两个文件夹一并解压到游戏目录的 mods。升级时请同时覆盖这两个文件夹，包括 FEFW_RuntimePatcher 中的 DLL、reliance_unsigned.pchtxt 和 reliance_unsigned.sites。\n首次安装后必须在启动器中运行 Set up，每次覆盖升级后也必须重新运行 Set up，补丁才能生效。完成后再点 Play。\n本角色包仅支持万缕千丝 PC 原生运行，Switch 模拟器无法加载所需的 Windows 原生 DLL。\n在鞑古席翁上城区与 Engage 招募联络人交谈，即可打开 87 人滚动招募名册。本角色包可以独立运行，无需安装风花雪月合集，也兼容与风花雪月合集共载和沿用旧档。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
+      "guide": "仅支持《万缕千丝》Windows PC 转译版 v1.1.1。首次安装或升级都只需下载一份 Engage 合集 v2.0.0。请用支持 ZIP64 的工具解压，解压后约占 2.40 GiB。可沿用旧存档，也可与风花雪月合集共用。\n完全退出游戏，将 ZIP 直接解压到游戏的 mods 目录，合并同名文件夹。确认 FEFW_RuntimePatcher、TK_Engage_Character 和 TK_Engage_map 三个文件夹并列在 mods 下，外面不要多套一层。共用的 FEFW_RuntimePatcher 只保留一份。\n在启动器中运行 Set up，完成后点 Play。每次更新后也请运行 Set up。\n在鞑古席翁上城区找 Engage 招募联络人打开名册。在联络人东侧与神龙王琉米艾尔交谈，翻阅两页告示板。选中地图可预览，确认后进入整备。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
+      "screenshots": {
+        "engage-elyos.webp": "Engage 合集中的艾雷欧斯战场与敌人",
+        "engage-battlefields.webp": "25 张战场实机总览，按章节顺序排列"
+      },
       "releases": [
+        {
+          "version": "v2.0.0",
+          "date": "2026-12-23",
+          "notes": "1. 合集收录 87 名角色（含 23 位纹章士）、87 项个人特技、39 件专属武器和配套战技。全员配备 10 组动态表情，保留日语原声与据点语音开关。\n2. 新增 23 张主线战场和 2 张外传战场，共 382 个敌军部署位、54 种新敌人与首领。敌军和增援按进入战场时的队伍平均等级调整，首领高 3 级，最高 99 级。\n3. 挑战占地 2×2 的异形龙和 3×3 的邪龙。终章分三轮迎战 12 名暗纹章士宿主，每击败一名就削弱一层屏障。",
+          "download": "https://pan.quark.cn/s/e66309c6840d?pwd=x5gu",
+          "archive": {
+            "filename": "Engage合集mod-解压放到mods下面-v2.0.0.zip",
+            "bytes": 2444705526,
+            "sha256": "a44b95d90b376686edfc9e898f447a13af61deb372be7e01e59e1cdad92161bf"
+          }
+        },
         {
           "version": "v1.0.3",
           "date": "2026-12-12",
