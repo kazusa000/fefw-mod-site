@@ -207,17 +207,32 @@
       "author": "Touma丶Kazusa丶",
       "title": "万缕千丝扩展包第三弹",
       "subtitle": "Engage 篇",
-      "category": "角色扩展",
-      "description": "87 名《火焰纹章 Engage》角色登场（含 23 位历代纹章士），配备 87 项独立个人特技与专属图标、全员 10 组动态表情、2,477 条日语原声与 5,568 句据点日语对白（附 TTS 开关.cmd，可随时关闭合成语音）。收录 39 件专属手持武器，含三段锻造强化与对应战技。",
+      "category": "角色与地图扩展",
+      "description": "招募 87 名《Engage》角色，带队挑战艾雷欧斯的 25 张战场。每位角色都有独立的个人特技、10 组动态表情及日语语音。角色包可单独游玩，地图包需要角色包和随附的 FEFW_RuntimePatcher。",
       "cover": "third.webp",
       "highlights": [
-        "87 名可招募角色",
-        "39 件专属武器与战技",
-        "87 项个人特技",
-        "全员 10 组动态表情",
-        "日语原声与据点对白"
+        "87 名角色（含 23 位纹章士）",
+        "25 张战场",
+        "54 种新敌人与首领",
+        "39 件专属武器",
+        "动态等级"
       ],
-      "guide": "把压缩包里的 TK_Engage_Character 与 FEFW_RuntimePatcher 两个文件夹一并解压到游戏目录的 mods。升级时请同时覆盖这两个文件夹，包括 FEFW_RuntimePatcher 中的 DLL、reliance_unsigned.pchtxt 和 reliance_unsigned.sites。\n首次安装后必须在启动器中运行 Set up，每次覆盖升级后也必须重新运行 Set up，补丁才能生效。完成后再点 Play。\n本角色包仅支持万缕千丝 PC 原生运行，Switch 模拟器无法加载所需的 Windows 原生 DLL。\n在鞑古席翁上城区与 Engage 招募联络人交谈，即可打开 87 人滚动招募名册。本角色包可以独立运行，无需安装风花雪月合集，也兼容与风花雪月合集共载和沿用旧档。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
+      "download_title": "下载角色包与地图包",
+      "map_pack": {
+        "version": "v1.0.0",
+        "date": "2026-12-23",
+        "archive": {
+          "filename": "Engage地图包mod-解压放到mods下面-v1.0.0.zip",
+          "bytes": 1424473003,
+          "sha256": "ff3d913a98ca7819e1d5b56395aee61d60684730c943bbc9ae165185a8ca7570"
+        },
+        "notes": "从 23 张主线战场和 2 张外传战场中自由选战。全包共有 382 个敌军部署位，新增 54 种敌人与首领。敌军和增援按入场时的队伍平均等级调整，首领高 3 级，最高 99 级。迎战占地 2×2 的异形龙与 3×3 的邪龙，终章需分三轮击败 12 名暗纹章士宿主，逐层削弱屏障。",
+        "screenshots": {
+          "engage-elyos.webp": "艾雷欧斯战场地图包封面",
+          "engage-battlefields.webp": "25 张战场实机总览，按章节顺序排列"
+        }
+      },
+      "guide": "已装角色包 v1.0.3 的玩家只需下载地图包。仅支持 PC 原生版（v1.1.1），无需安装风花雪月合集，兼容旧存档。\n退出游戏，将两份 ZIP 解压到同一个 mods 目录。角色包提供 TK_Engage_Character 和 FEFW_RuntimePatcher，地图包提供 TK_Engage_map。三个文件夹应直接并列，运行时只保留一份。\n升级角色包时，请一并覆盖随附的 FEFW_RuntimePatcher。首次安装或更新后，在启动器中运行 Set up，再点 Play。\n在鞑古席翁上城区与 Engage 招募联络人交谈，打开 87 人招募名册。向东走，和神龙王琉米艾尔交谈，翻阅两页告示板，选好战场后确认进入整备。\n如果交谈后打不开招募名册，请先重跑 Set up。若问题仍在，请打开游戏根目录的 nxrt.log，搜索 eng_recruit_board 查看加载提示。\n双击 mods/TK_Engage_Character 内的 TTS 开关.cmd 可关闭合成语音，再次双击可恢复。切换后重启游戏生效，原作录音继续播放。",
       "releases": [
         {
           "version": "v1.0.3",
