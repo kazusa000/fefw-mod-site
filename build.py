@@ -52,7 +52,7 @@ def document(title, main, description="", root="./"):
   <meta name="description" content="{escape(description or '浏览万缕千丝 PC 转译版的 Mod、更新记录与下载链接。')}">
   <meta name="theme-color" content="#132227">
   <title>{escape(full_title)}</title>
-  <link rel="stylesheet" href="{root}assets/site.css?v=7">
+  <link rel="stylesheet" href="{root}assets/site.css?v=8">
 </head>
 <body>{header}{main}{footer}</body>
 </html>"""
@@ -87,15 +87,14 @@ def setup_note(package):
   <section id="base-game" class="wrap setup-note" aria-labelledby="setup-title">
     <div class="setup-row">
       <h2 id="setup-title">游戏本体</h2>
-      <span>{escape(package["version"])} · {archive["bytes"] / 2**30:.2f} GiB · Windows x64</span>
+      <span>{escape(package["version"])} · {archive["bytes"] / 2**30:.2f} GiB · Windows 64位</span>
       <div class="setup-link">{action}</div>
     </div>
     <ol class="setup-steps">
       <li>解压本体压缩包</li>
-      <li>将扩展包解压到 <code>mods</code> 目录</li>
-      <li>在 <code>fefw-launcher.exe</code> 中点击 Set up</li>
+      <li>把扩展包解压到 <code>mods</code> 文件夹</li>
+      <li>在启动器 <code>fefw-launcher.exe</code> 中点击 Set up</li>
     </ol>
-    <p class="setup-checksum">SHA-256 <code>{escape(archive["sha256"])}</code></p>
   </section>"""
 
 
@@ -131,19 +130,24 @@ def homepage(catalog):
 </main>""")
 
 
+def format_size(size):
+    if size >= 2**30:
+        return f"{size / 2**30:.2f} GiB"
+    if size >= 2**20:
+        return f"{size / 2**20:.1f} MiB"
+    return f"{round(size / 2**10)} KiB"
+
+
 def archive_info(release, label=""):
     heading = f'\n        <p><strong>{escape(label)}</strong></p>' if label else ""
     if "legacy_filename" in release:
         return f'<div class="archive">{heading}<p>{escape(release["legacy_filename"])}</p></div>'
     archive = release["archive"]
-    size = archive["bytes"]
-    unit = f"{size / 2**30:.2f} GiB" if size >= 2**30 else f"{size / 2**20:.2f} MiB"
+    unit = format_size(archive["bytes"])
     return f"""
       <div class="archive">{heading}
         <p>{escape(archive["filename"])}</p>
-        <p>{size:,} 字节（约 {unit}）</p>
-        <p>SHA-256</p>
-        <code>{escape(archive["sha256"])}</code>
+        <p>约 {unit}</p>
       </div>"""
 
 
@@ -173,23 +177,23 @@ def detail_page(mod, author):
         while "patch_from" in chain[-1]:
             chain.append(by_version[chain[-1]["patch_from"]])
         chain.reverse()
-        download_title = "下载差分补丁与全量包"
+        download_title = "下载完整包与升级补丁"
         hint = latest.get("install_hint") or (
             f'已装 {latest["patch_from"]} 只需下载最后一个补丁。'
-            '新玩家请从全量包开始，按下列顺序安装，已有版本可跳过。安装后重跑 Set up。')
+            '新玩家请从完整包开始按顺序安装，装完后在启动器点一次 Set up。')
         version += f'<p>{escape(hint)}</p>'
-        verification = archive_info(chain[0], f'{chain[0]["version"]} 全量包')
+        verification = archive_info(chain[0], f'{chain[0]["version"]} 完整包')
         for patch in chain[1:]:
-            verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 差分补丁')
+            verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 升级补丁')
     elif archive:
         patches = latest.get("direct_patches", {})
-        download_title = "下载全量包或直升补丁" if patches else "下载单份完整版"
+        download_title = "下载完整包或升级补丁" if patches else "下载完整包"
         if latest.get("install_hint"):
-            version += f'<div class="upgrade-notice"><strong>旧版升级必读</strong><p>{escape(latest["install_hint"])}</p></div>'
-        verification = archive_info(latest, f'{latest["version"]} 全量包' if patches else "")
+            version += f'<div class="upgrade-notice"><strong>安装与升级提醒</strong><p>{escape(latest["install_hint"])}</p></div>'
+        verification = archive_info(latest, f'{latest["version"]} 完整包' if patches else "")
         for base, patch in patches.items():
             bases = " / ".join([base, *patch.get("also_from", [])])
-            verification += archive_info({"archive": patch}, f'{bases} → {latest["version"]} 直升补丁')
+            verification += archive_info({"archive": patch}, f'{bases} → {latest["version"]} 升级补丁')
     if mod.get("download_title"):
         download_title = escape(mod["download_title"])
     code = f'<p class="code">提取码 <strong>{escape(extract_code)}</strong></p>' if extract_code else ""
