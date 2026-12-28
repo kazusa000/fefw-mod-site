@@ -184,7 +184,10 @@ def detail_page(mod, author):
         version += f'<p>{escape(hint)}</p>'
         verification = archive_info(chain[0], f'{chain[0]["version"]} 完整包')
         for patch in chain[1:]:
-            verification += archive_info(patch, f'{patch["patch_from"]} → {patch["version"]} 升级补丁')
+            bases = patch["patch_from"]
+            if "cumulative_from" in patch:
+                bases = f'{patch["cumulative_from"]} / {bases}'
+            verification += archive_info(patch, f'{bases} → {patch["version"]} 升级补丁')
     elif archive:
         patches = latest.get("direct_patches", {})
         download_title = "下载完整包或升级补丁" if patches else "下载完整包"
@@ -354,12 +357,17 @@ def load_catalog(path, *, preview=False):
                             or not version_parts(base_version) < version_parts(other) < version_parts(version)):
                         raise ValueError(f"{slug} {version}：共用补丁的旧版本无效或重复。")
                     covered.add(other)
+            start = release.get("cumulative_from", release.get("patch_from"))
+            if "cumulative_from" in release and (
+                    "patch_from" not in release or not isinstance(start, str) or start not in by_version
+                    or version_parts(start) >= version_parts(release["patch_from"])):
+                raise ValueError(f"{slug} {version}：累积补丁起始版本应早于安装用的完整包版本。")
             if "patch_from" not in release:
                 continue
             base = by_version.get(release["patch_from"])
             if (not base or not (base.get("archive") or base.get("legacy_filename")) or not release.get("archive")
                     or version_parts(base["version"]) >= version_parts(release["version"])
-                    or not release["archive"]["filename"].endswith(f'-{base["version"]}-to-{release["version"]}.zip')
+                    or not release["archive"]["filename"].endswith(f'-{start}-to-{release["version"]}.zip')
                     or (release["download"] and release["download"] != base["download"])):
                 raise ValueError(f'{slug} {release["version"]}：请核对差分补丁的前置版本、文件名、校验信息和共用链接。')
         releases.sort(key=lambda release: version_parts(release["version"]), reverse=True)
